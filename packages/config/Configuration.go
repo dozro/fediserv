@@ -9,4 +9,7 @@ package config
 type Configuration struct {
 	Version          string                  `toml:"version" yaml:"version"`
 	ServerConfig     []ServerConfig          `toml:"server" yaml:"server"`
+	DBConfig         DBConfig                `toml:"db" yaml:"db"`
+	LoggerConfig     LoggerConfig            `toml:"logger" yaml:"logger"`
+	MonitoringConfig GlobalMonitoringConfig  `toml:"monitoring" yaml:"monitoring"`
 }
