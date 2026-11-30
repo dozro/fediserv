@@ -15,4 +15,5 @@ type ServerConfig struct {
 	MonitoringConfig       ServerMonitoringConfig  `toml:"monitoring" yaml:"monitoring,omitempty"`
 	ContentRepo            ServerContentRepoConfig `toml:"content_repo" yaml:"content_repo,omitempty"`
 	WebConfig              WebConfig               `toml:"web_config" yaml:"web_config,omitempty"`
+	ApiKey 				   string 				   `toml:"api_key" yaml:"api_key,omitempty"`
 }

@@ -3,6 +3,7 @@ module git.gay/gofedi/fediserv
 go 1.27.4
 
 require (
+	codeberg.org/dozrye/golang_simpleconfig v1.0.0 // indirect
 	ganigeorgiev.com/pocketbase/dbx v1.14.0 // indirect
 	git.sr.ht/~mariusor/go-xsd-duration v0.0.0-20220703122237-02e73435a078 // indirect
 	github.com/bytedance/gopkg v0.1.3 // indirect
@@ -29,6 +30,7 @@ require (
 	github.com/pelletier/go-toml/v2 v2.2.4 // indirect
 	github.com/quic-go/qpack v0.6.0 // indirect
 	github.com/quic-go/quic-go v0.59.0 // indirect
+	github.com/sirupsen/logrus v1.9.3 // indirect
 	github.com/twitchyliquid64/golang-asm v0.15.1 // indirect
 	github.com/ugorji/go/codec v1.3.1 // indirect
 	github.com/valyala/fastjson v1.6.10 // indirect
