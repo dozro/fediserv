@@ -72,7 +72,7 @@ func readConfig() config.Configuration {
 		MonitoringConfig: config.ServerMonitoringConfig{
 			// Enabled:                     *monitoringEnabled,
 			Enabled:                     true,
-			ServeAlongMatrix:            false,
+			ServeAlong:                  false,
 			HealthCheckPort:             50096,
 			HealthCheckInterfaceAddress: "127.0.0.1",
 		},
@@ -85,8 +85,6 @@ func readConfig() config.Configuration {
 	return config.Configuration{
 		Version:      helper.VersionString(),
 		ServerConfig: []config.ServerConfig{defaultServer},
-		// TO-DO should be configurable
-		TrustedKeyServer: []string{"matrix.org", "cisnt.fyi"},
 		DBConfig: config.DBConfig{
 			Type:     *dbType,
 			Host:     *dbHost,

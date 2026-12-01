@@ -13,7 +13,7 @@ type GlobalMonitoringConfig struct {
 }
 type ServerMonitoringConfig struct {
 	Enabled                     bool   `toml:"enabled" yaml:"enabled"`
-	ServeAlongMatrix            bool   `toml:"serve_along_matrix" yaml:"serve_along_matrix"`
+	ServeAlong                  bool   `toml:"serve_along" yaml:"serve_along"`
 	ServeStandalone             bool   `toml:"serve_standalone" yaml:"serve_standalone"`
 	HealthCheckPort             int    `toml:"health_check_port" yaml:"health_check_port"`
 	HealthCheckInterfaceAddress string `toml:"health_check_interface_address" yaml:"health_check_interface_address"`
