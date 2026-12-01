@@ -8,13 +8,14 @@ package types
 
 // ProfileData represents the profile information of a user.
 type ProfileData struct {
-	DisplayName string `json:"display_name" yaml:"displayName" xml:"DisplayName"`
-	UserName    string `json:"user_name" yaml:"userName" xml:"UserName"`
-	Bio         string `json:"bio" yaml:"bio" xml:"Bio"`
+	ProfileId   ProfileId `json:"profile_id" yaml:"profileId" xml:"ProfileId" bson:"profile_id" db:"id" gorm:"primaryKey"`
+	DisplayName string    `json:"display_name" yaml:"displayName" xml:"DisplayName" bson:"display_name" db:"display_name"`
+	UserName    string    `json:"user_name" yaml:"userName" xml:"UserName" bson:"user_name" db:"user_name" gorm:"uniqueIndex"`
+	Bio         string    `json:"bio" yaml:"bio" xml:"Bio" bson:"bio" db:"bio"`
 	// Avatar is a MediaFile that represents the user's profile picture.
 	// may be empty if the user has not set a profile picture.
-	Avatar MediaFile `json:"profile_pic" yaml:"profilePic" xml:"ProfilePic"`
+	Avatar MediaFile `json:"profile_pic" yaml:"profilePic" xml:"ProfilePic" bson:"profile_pic" db:"profile_pic"`
 	// Pronouns is a string that represents the user's preferred pronouns.
 	// may be empty if the user has not set any pronouns.
-	Pronouns string `json:"pronouns" yaml:"pronouns" xml:"Pronouns"`
+	Pronouns string `json:"pronouns" yaml:"pronouns" xml:"Pronouns" bson:"pronouns" db:"pronouns"`
 }
