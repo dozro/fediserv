@@ -18,7 +18,7 @@ import (
 	"embed"
 	"fmt"
 
-	"git.gay/odyssey/odyssey/internal/config"
+	"git.gay/gofedi/fediserv/packages/config"
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 )
@@ -40,6 +40,6 @@ func StartWeb(scfg *config.ServerConfig) {
 	profilepage(router, scfg)
 	serveAssets(router)
 
-	logrus.Infof("Starting web server on %s:%d", scfg.WebConfig.ListenInterfaceAddr, scfg.WebConfig.ListenPort)
-	go router.Run(fmt.Sprintf("%s:%d", scfg.WebConfig.ListenInterfaceAddr, scfg.WebConfig.ListenPort))
+	logrus.Infof("Starting web server on %s:%d", scfg.WebConfig.Listen.InterfaceAddress, scfg.WebConfig.Listen.Port)
+	go router.Run(fmt.Sprintf("%s:%d", scfg.WebConfig.Listen.InterfaceAddress, scfg.WebConfig.Listen.Port))
 }

@@ -18,7 +18,7 @@ import (
 	"html/template"
 	"net/http"
 
-	"git.gay/odyssey/odyssey/internal/config"
+	"git.gay/gofedi/fediserv/packages/config"
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 )

@@ -19,7 +19,8 @@ import (
 	"html/template"
 	"net/http"
 
-	"git.gay/odyssey/odyssey/internal/config"
+	"git.gay/gofedi/fediserv/packages/config"
+	"git.gay/gofedi/fediserv/packages/types"
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 )
@@ -36,12 +37,25 @@ func profilepage(e *gin.Engine, scfg *config.ServerConfig) {
 	e.GET("/@:username", func(c *gin.Context) {
 		username := c.Param("username")
 		c.Status(http.StatusOK)
+
+		// dummy for now, will be replaced with actual data from the database
+		profileData := types.ProfileData{
+			DisplayName: "PLACEHOLDER DISPLAY NAME",
+			UserName:    "placeholder_username",
+			Bio:         "PLACEHOLDER BIO",
+			Avatar: types.FSMediaFile{
+				FilePath: "placeholder_profile_pic.jpg",
+			},
+			Pronouns: "PLACEHOLDER PRONOUNS",
+		}
+
 		err := profileTpl.ExecuteTemplate(c.Writer, "base.tmpl", gin.H{
-			"Title":            fmt.Sprintf("Profile: %s", username),
-			"DisplayName":      username,
-			"MatrixLink":       fmt.Sprintf("https://matrix.to/#/@%s:%s", username, scfg.ServerName),
-			"MatrixHandle":     fmt.Sprintf("@%s:%s", username, scfg.ServerName),
-			"MatrixServerName": scfg.ServerName,
+			"Title":       fmt.Sprintf("Profile: %s", username),
+			"DisplayName": profileData.DisplayName,
+			"AvatarURL":   fmt.Sprintf("%s", profileData.Avatar.GetStaticUrl()),
+			"Bio":         profileData.Bio,
+			"Pronouns":    profileData.Pronouns,
+			"FediHandle":  fmt.Sprintf("@%s@%s", username, scfg.ServerName),
 		})
 		if err != nil {
 			logrus.WithError(err).Error("render profile")
