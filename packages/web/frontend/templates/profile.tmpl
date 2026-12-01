@@ -1,0 +1,7 @@
+{{define "title"}}{{ .Title }}{{end}}
+
+{{define "content"}}
+<h1>{{ .DisplayName }}</h1>
+<p>Matrix: <a href="{{ .MatrixLink }}">{{ .MatrixHandle }}</a></p>
+<p>Server: {{ .MatrixServerName }}</p>
+{{end}}
