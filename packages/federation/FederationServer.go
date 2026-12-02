@@ -11,6 +11,7 @@ import (
 
 	"git.gay/gofedi/fediserv/packages/config"
 	"git.gay/gofedi/fediserv/packages/federation/http"
+	"git.gay/gofedi/fediserv/packages/logger"
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 	"gorm.io/gorm"
@@ -20,14 +21,14 @@ func FederationServer(cnf config.ServerConfig, gcnf *config.Configuration, db *g
 	if len(cnf.Listening) < 1 {
 		logrus.Fatalf("Missing listening config for %s", cnf.ServerName)
 	}
-	logrus.Infof("Starting server %s, listening on %s:%d", cnf.ServerName, cnf.Listening[0].InterfaceAddress, cnf.Listening[0].Port)
+	logger.InfoLog(logger.NoFedLog{Servername: cnf.ServerName, CurrentOp: "Starting"}, "Starting server %s, listening on %s:%d", cnf.ServerName, cnf.Listening[0].InterfaceAddress, cnf.Listening[0].Port)
 	fedRatelimit := rateLimit(cnf.FederationRateLimit)
 	router := gin.Default()
 	router.Use(gin.Recovery())
 	router.Use(fedRatelimit)
+	http.WellKnownServer(router, cnf)
 	err := router.Run(fmt.Sprintf("%s:%d", cnf.Listening[0].InterfaceAddress, cnf.Listening[0].Port))
 	if err != nil {
 		logrus.Fatal(err)
 	}
-	http.WellKnownServer(router, cnf)
 }

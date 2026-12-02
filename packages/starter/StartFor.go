@@ -10,6 +10,7 @@ import (
 	"git.gay/gofedi/fediserv/packages/config"
 	db2 "git.gay/gofedi/fediserv/packages/db"
 	"git.gay/gofedi/fediserv/packages/federation"
+	"git.gay/gofedi/fediserv/packages/web/client"
 	"git.gay/gofedi/fediserv/packages/web/frontend"
 	"github.com/sirupsen/logrus"
 )
@@ -21,6 +22,10 @@ func startFor(scfg config.ServerConfig, cfg config.Configuration) {
 		logrus.Fatalf("Failed to open database for %s: %v", scfg.ServerName, dbErr)
 	}
 	go federation.FederationServer(scfg, &cfg, db)
+	if scfg.ClientConfig.Enabled {
+		logrus.Infof("starting client server for %s in own routine", scfg.ServerName)
+		go client.StartClientServer(scfg, &cfg, db)
+	}
 	logrus.Infof("starting standalone monitoring server for %s in own routine", scfg.ServerName)
 	//go monitoring.ServerHealthcheckStandalone(&scfg)
 	go frontend.StartWeb(&scfg)

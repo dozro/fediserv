@@ -1,0 +1,58 @@
+package client
+
+import (
+	"net/http"
+	"strings"
+
+	"git.gay/gofedi/fediserv/packages/config"
+	"git.gay/gofedi/fediserv/packages/logger"
+	"github.com/gin-gonic/gin"
+)
+
+func ApiKeyAuthChecker(cc *config.ClientConfig, sn string) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		authHeader := strings.TrimSpace(c.GetHeader("Authorization"))
+		if authHeader == "" {
+			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
+				"error": "missing authorization header",
+			})
+			return
+		}
+
+		parts := strings.SplitN(authHeader, " ", 2)
+		if len(parts) != 2 || !strings.EqualFold(parts[0], "Bearer") {
+			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
+				"error": "invalid authorization header format",
+			})
+			return
+		}
+
+		token := strings.TrimSpace(parts[1])
+		if token == "" {
+			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
+				"error": "bearer token is empty",
+			})
+			return
+		}
+
+		if token != cc.ApiKey {
+			logger.SecurityLog(logger.ClientLog{Servername: sn, CurrentOp: "Client API Key Auth", ClientIP: c.ClientIP()}, "Invalid API key used")
+			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
+				"error": "invalid API key. use the API key from your config file",
+			})
+			return
+		}
+		/*
+			// Validate the token
+			userID, err := validateToken(token)
+			if err != nil {
+				c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
+					"error": "invalid or expired token",
+				})
+				return
+			}
+
+		*/
+		c.Next()
+	}
+}

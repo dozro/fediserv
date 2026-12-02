@@ -10,6 +10,7 @@ type ServerConfig struct {
 	ServerName             string                 `toml:"server_name" yaml:"server_name"`
 	DBConfig               DBConfig               `toml:"db" yaml:"db"`
 	Listening              []ListeningConfig      `toml:"listen" yaml:"listening"`
+	ClientConfig           ClientConfig           `toml:"client" yaml:"client"`
 	FederationRateLimit    int64                  `toml:"federation_rate_limit" yaml:"federation_rate_limit,omitempty"`
 	EnableTestingEndpoints bool                   `toml:"enable_testing_endpoints" yaml:"enable_testing_endpoints"`
 	LoggerConfig           LoggerConfig           `toml:"logger" yaml:"logger,omitempty"`

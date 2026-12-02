@@ -6,6 +6,8 @@
 
 package types
 
+import "git.gay/gofedi/fediserv/packages/helper"
+
 // ProfileData represents the profile information of a actor
 type ProfileData struct {
 	ProfileId   ProfileId `json:"profile_id" yaml:"profileId" xml:"ProfileId" bson:"profile_id" db:"id" gorm:"primaryKey"`
@@ -24,4 +26,23 @@ type ProfileData struct {
 	IsRemote     bool                `json:"is_remote" yaml:"isRemote" xml:"IsRemote" bson:"is_remote" db:"is_remote"`
 	Verification ProfileVerification `json:"verification" yaml:"verification" xml:"Verification" bson:"verification" db:"verification" gorm:"-"`
 	Metadata     ProfileMetadata     `json:"metadata" yaml:"metadata" xml:"Metadata" bson:"metadata" db:"metadata" gorm:"embedded;embeddedPrefix:meta_"`
+}
+
+type SimpleProfileDataStub struct {
+	UserName    string  `json:"user_name" yaml:"userName" xml:"UserName" bson:"user_name"`
+	DisplayName *string `json:"display_name,omitempty" yaml:"displayName" xml:"DisplayName" bson:"display_name"`
+	Bio         *string `json:"bio,omitempty" yaml:"bio" xml:"Bio" bson:"bio"`
+}
+
+func NewProfileData(spds SimpleProfileDataStub) ProfileData {
+	return ProfileData{
+		ProfileId:   ProfileId(NewUUIDId()),
+		DisplayName: helper.ConditionSelect(spds.DisplayName != nil, *spds.DisplayName, spds.UserName),
+		UserName:    spds.UserName,
+		Bio:         helper.ConditionSelect(spds.Bio != nil, *spds.Bio, ""),
+		Avatar:      nil,
+		AvatarId:    Id(""),
+		Pronouns:    "",
+		IsRemote:    false,
+	}
 }

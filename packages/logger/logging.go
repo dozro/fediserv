@@ -21,18 +21,28 @@ import (
 	"github.com/sirupsen/logrus"
 )
 
-type LogArgsNoFed struct {
+type LogBuilder interface {
+	BuildLogString(format string, formatArgs ...interface{}) string
+}
+
+type NoFedLog struct {
 	Servername string
 	CurrentOp  string
 }
 
-type LogArgsFedClient struct {
+type FedClientLog struct {
 	Servername string
 	CurrentOp  string
 	Target     string
 }
 
-type LogArgsFed struct {
+type ClientLog struct {
+	Servername string
+	CurrentOp  string
+	ClientIP   string
+}
+
+type FedLog struct {
 	Servername       string
 	CurrentOp        string
 	Origin           string
@@ -40,39 +50,34 @@ type LogArgsFed struct {
 	Auth             string
 }
 
-func logStringBuilderNoFed(logArgs LogArgsNoFed, format string, formatArgs ...interface{}) string {
-	return fmt.Sprintf("(%s for %s): %s", logArgs.CurrentOp, logArgs.Servername, fmt.Sprintf(format, formatArgs...))
+func (l NoFedLog) BuildLogString(format string, formatArgs ...interface{}) string {
+	return fmt.Sprintf("(%s for %s): %s", l.CurrentOp, l.Servername, fmt.Sprintf(format, formatArgs...))
 }
 
-func logStringBuilderFedClient(logArgs LogArgsFedClient, format string, formatArgs ...interface{}) string {
-	return fmt.Sprintf("(%s for %s as consumer with %s as remote): %s", logArgs.CurrentOp, logArgs.Servername, logArgs.Target, fmt.Sprintf(format, formatArgs...))
+func (l FedClientLog) BuildLogString(format string, formatArgs ...interface{}) string {
+	return fmt.Sprintf("(%s for %s as consumer with %s as remote): %s", l.CurrentOp, l.Servername, l.Target, fmt.Sprintf(format, formatArgs...))
 }
 
-func logStringBuilderFed(logArgs LogArgsFed, format string, formatArgs ...interface{}) string {
-	verificationString := helper.ConditionSelect[string](logArgs.IsOriginVerified, "[verified]", "[not verified]")
-	return fmt.Sprintf("(%s for %s from %s %s): %s", logArgs.CurrentOp, logArgs.Servername, logArgs.Origin, verificationString, fmt.Sprintf(format, formatArgs...))
+func (l ClientLog) BuildLogString(format string, formatArgs ...interface{}) string {
+	return fmt.Sprintf("(%s for %s as consumer triggered by %s): %s", l.CurrentOp, l.Servername, l.ClientIP, fmt.Sprintf(format, formatArgs...))
 }
 
-func DebugLog(logArgs LogArgsNoFed, format string, args ...interface{}) {
-	logrus.Debug(logStringBuilderNoFed(logArgs, format, args...))
+func (l FedLog) BuildLogString(format string, formatArgs ...interface{}) string {
+	return fmt.Sprintf("(%s for %s from %s %s): %s", l.CurrentOp, l.Servername, l.Origin, helper.ConditionSelect[string](l.IsOriginVerified, "[verified]", "[not verified]"), fmt.Sprintf(format, formatArgs...))
 }
 
-func DebugLogFederationClient(logArgs LogArgsFedClient, format string, args ...interface{}) {
-	logrus.Debug(logStringBuilderFedClient(logArgs, format, args...))
+func DebugLog(logArgs LogBuilder, format string, args ...interface{}) {
+	logrus.Debug(logArgs.BuildLogString(format, args...))
 }
 
-func DebugLogFederation(logArgs LogArgsFed, format string, args ...interface{}) {
-	logrus.Debug(logStringBuilderFed(logArgs, format, args...))
+func InfoLog(logArgs LogBuilder, format string, args ...interface{}) {
+	logrus.Info(logArgs.BuildLogString(format, args...))
 }
 
-func ErrrorLog(logArgs LogArgsNoFed, format string, args ...interface{}) {
-	logrus.Error(logStringBuilderNoFed(logArgs, format, args...))
+func SecurityLog(logArgs LogBuilder, format string, args ...interface{}) {
+	logrus.Warn(logArgs.BuildLogString(format, args...))
 }
 
-func ErrrorLogFederation(logArgs LogArgsFed, format string, args ...interface{}) {
-	logrus.Error(logStringBuilderFed(logArgs, format, args...))
-}
-
-func ErrorLogFederationClient(logArgs LogArgsFedClient, format string, args ...interface{}) {
-	logrus.Error(logStringBuilderFedClient(logArgs, format, args...))
+func ErrrorLog(logArgs LogBuilder, format string, args ...interface{}) {
+	logrus.Error(logArgs.BuildLogString(format, args...))
 }

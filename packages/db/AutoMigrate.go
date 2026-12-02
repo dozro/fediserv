@@ -7,7 +7,7 @@ import (
 )
 
 func autoMigrate(db *gorm.DB, sn string) error {
-	logger.DebugLog(logger.LogArgsNoFed{Servername: sn, CurrentOp: "Auto-migrating database schema"}, "Auto-migrating database schema")
+	logger.DebugLog(logger.NoFedLog{Servername: sn, CurrentOp: "Auto-migrating database schema"}, "Auto-migrating database schema")
 	err := db.AutoMigrate(&types.ProfileData{})
 	if err != nil {
 		return err
@@ -20,6 +20,6 @@ func autoMigrate(db *gorm.DB, sn string) error {
 	if err != nil {
 		return err
 	}
-	logger.DebugLog(logger.LogArgsNoFed{Servername: sn, CurrentOp: "Auto-migrating database schema"}, "Auto-migrating database schema completed")
+	logger.DebugLog(logger.NoFedLog{Servername: sn, CurrentOp: "Auto-migrating database schema"}, "Auto-migrating database schema completed")
 	return nil
 }

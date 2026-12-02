@@ -67,6 +67,14 @@ func ReadConfig() Configuration {
 			Path:                *dbPath,
 			AutomaticMigrations: true,
 		},
+		ClientConfig: ClientConfig{
+			Enabled: true,
+			Listening: ListeningConfig{
+				Port:             50094,
+				InterfaceAddress: "0.0.0.0",
+			},
+			ApiKey: "meow",
+		},
 	}
 	return Configuration{
 		Version:      helper.VersionString(),

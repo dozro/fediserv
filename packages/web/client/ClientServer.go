@@ -1,0 +1,29 @@
+package client
+
+import (
+	"fmt"
+
+	"git.gay/gofedi/fediserv/packages/config"
+	"git.gay/gofedi/fediserv/packages/logger"
+	"git.gay/gofedi/fediserv/packages/web/client/ProfileEndpoints"
+	"github.com/gin-gonic/gin"
+	"github.com/sirupsen/logrus"
+	"gorm.io/gorm"
+)
+
+func StartClientServer(cnf config.ServerConfig, gcnf *config.Configuration, db *gorm.DB) {
+	if len(cnf.Listening) < 1 {
+		logrus.Fatalf("Missing listening config for %s", cnf.ServerName)
+	}
+	logger.InfoLog(logger.NoFedLog{Servername: cnf.ServerName, CurrentOp: "Starting Client Server"}, "Starting server %s, listening on %s:%d", cnf.ServerName, cnf.ClientConfig.Listening.InterfaceAddress, cnf.ClientConfig.Listening.Port)
+	router := gin.Default()
+	router.Use(gin.Recovery())
+	router.Use(ApiKeyAuthChecker(&cnf.ClientConfig, cnf.ServerName))
+	ae := router.Group("/api/v1")
+	ae.POST("/profile", ProfileEndpoints.CreateProfile(cnf.ServerName, db))
+	err := router.Run(fmt.Sprintf("%s:%d", cnf.ClientConfig.Listening.InterfaceAddress, cnf.ClientConfig.Listening.Port))
+	if err != nil {
+		logrus.Fatal(err)
+	}
+
+}
