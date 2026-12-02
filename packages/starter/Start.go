@@ -8,7 +8,8 @@ package starter
 
 import (
 	"git.gay/gofedi/fediserv/packages/config"
-	internalrouting "git.gay/odyssey/odyssey/internal/routing"
+	"git.gay/gofedi/fediserv/packages/monitoring"
+	"git.gay/gofedi/fediserv/packages/routing"
 	"github.com/sirupsen/logrus"
 )
 
@@ -17,27 +18,27 @@ func Start(cfg config.Configuration) {
 	logrus.Infof("Version: %s", cfg.Version)
 	logrusLevelSetter(cfg.LoggerConfig.LogLevel)
 	StartDbClient(cfg)
-	go internalrouting.SetupInternalRouters(&cfg)
+	go routing.SetupInternalRouters(&cfg)
 	for _, serverConfig := range cfg.ServerConfig {
 		logrus.Infof("trying to start server for %s in own routine", serverConfig.ServerName)
 		go startFor(serverConfig, cfg)
-		go crypto.SetUp(serverConfig.ServerName)
+		// go crypto.SetUp(serverConfig.ServerName)
 	}
 	if cfg.MonitoringConfig.Enabled {
 		logrus.Info("Starting monitoring")
 		go monitoring.GlobalHealthcheckStandalone(cfg)
 	}
-	if cfg.ContentRepo.Enabled {
-		logrus.Info("Starting content repository")
-		go contentrepository.StandaloneMediaRepo(&cfg.ContentRepo)
-	}
-	go scheduler.StartGlobalScheduler(&cfg)
+	//if cfg.ContentRepo.Enabled {
+	//	logrus.Info("Starting content repository")
+	//	go contentrepository.StandaloneMediaRepo(&cfg.ContentRepo)
+	//}
+	//go scheduler.StartGlobalScheduler(&cfg)
 }
 
 func StartDbClient(cfg config.Configuration) {
 	logrus.Info("Starting database client")
 	if cfg.DBConfig.Type == "mongo" {
-		db.StartMongoDb(cfg.DBConfig)
+		//db.StartMongoDb(cfg.DBConfig)
 	}
 }
 
