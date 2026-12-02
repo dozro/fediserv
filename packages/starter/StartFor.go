@@ -1,0 +1,21 @@
+// Copyright 2026 Rye
+//
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, you can obtain one at http://mozilla.org/MPL/2.0/.
+
+package starter
+
+import (
+	"git.gay/gofedi/fediserv/packages/config"
+	"github.com/sirupsen/logrus"
+)
+
+func startFor(scfg config.ServerConfig, cfg config.Configuration) {
+	logrus.Infof("starting http routing server for %s in own routine", scfg.ServerName)
+	go http_routing.StartFor(scfg, &cfg)
+	logrus.Infof("starting standalone monitoring server for %s in own routine", scfg.ServerName)
+	go monitoring.ServerHealthcheckStandalone(&scfg)
+	go db.MongoClientFor(scfg)
+	go web.StartWeb(&scfg)
+}
