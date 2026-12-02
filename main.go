@@ -7,15 +7,14 @@
 package main
 
 import (
+	"git.gay/gofedi/fediserv/packages/config"
 	"git.gay/gofedi/fediserv/packages/starter"
 	"github.com/sirupsen/logrus"
 )
 
 func main() {
 
-	warnIfDevEnv()
-
-	conf := readConfig()
+	conf := config.ReadConfig()
 	logrus.Infof("starting odyssey. Version: %s", conf.Version)
 	go starter.Start(conf)
 	select {}

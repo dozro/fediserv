@@ -10,11 +10,13 @@ import (
 	"fmt"
 
 	"git.gay/gofedi/fediserv/packages/config"
+	"git.gay/gofedi/fediserv/packages/federation/http"
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
+	"gorm.io/gorm"
 )
 
-func FederationServer(cnf config.ServerConfig, gcnf *config.Configuration) {
+func FederationServer(cnf config.ServerConfig, gcnf *config.Configuration, db *gorm.DB) {
 	if len(cnf.Listening) < 1 {
 		logrus.Fatalf("Missing listening config for %s", cnf.ServerName)
 	}
@@ -27,4 +29,5 @@ func FederationServer(cnf config.ServerConfig, gcnf *config.Configuration) {
 	if err != nil {
 		logrus.Fatal(err)
 	}
+	http.WellKnownServer(router, cnf)
 }

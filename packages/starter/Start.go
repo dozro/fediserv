@@ -37,9 +37,6 @@ func Start(cfg config.Configuration) {
 
 func StartDbClient(cfg config.Configuration) {
 	logrus.Info("Starting database client")
-	if cfg.DBConfig.Type == "mongo" {
-		//db.StartMongoDb(cfg.DBConfig)
-	}
 }
 
 func logrusLevelSetter(level int) {

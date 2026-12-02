@@ -8,6 +8,6 @@ package internals
 
 import "github.com/gin-gonic/gin"
 
-func UserResourceRequestHandler() func(c *gin.Context) {
-
+func UserResourceRequestHandler(accountId string) func(c *gin.Context) {
+	return func(c *gin.Context) {}
 }

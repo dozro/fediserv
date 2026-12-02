@@ -11,16 +11,17 @@ type ProfileData struct {
 	ProfileId   ProfileId `json:"profile_id" yaml:"profileId" xml:"ProfileId" bson:"profile_id" db:"id" gorm:"primaryKey"`
 	DisplayName string    `json:"display_name" yaml:"displayName" xml:"DisplayName" bson:"display_name" db:"display_name"`
 	UserName    string    `json:"user_name" yaml:"userName" xml:"UserName" bson:"user_name" db:"user_name" gorm:"uniqueIndex"`
-	// Bio is a string that represents the user's bio. It may be empty or nil if the user has not set a bio.
-	Bio *string `json:"bio,omitempty" yaml:"bio" xml:"Bio" bson:"bio" db:"bio"`
+	// Bio is a string that represents the user's bio. It may be empty if the user has not set a bio.
+	Bio string `json:"bio,omitempty" yaml:"bio" xml:"Bio" bson:"bio" db:"bio"`
 	// Avatar is a MediaFile that represents the user's profile picture.
 	// may be empty if the user has not set a profile picture.
-	Avatar MediaFile `json:"profile_pic" yaml:"profilePic" xml:"ProfilePic" bson:"profile_pic" db:"profile_pic"`
+	Avatar   *Media `json:"profile_pic" yaml:"profilePic" xml:"ProfilePic" bson:"profile_pic" db:"profile_pic" gorm:"foreignKey:AvatarId;references:Id"`
+	AvatarId Id     `json:"-" yaml:"-" xml:"-" bson:"avatar_id" gorm:"column:avatar_id"`
 	// Pronouns is a string that represents the user's preferred pronouns.
 	// may be empty if the user has not set any pronouns.
 	Pronouns string `json:"pronouns" yaml:"pronouns" xml:"Pronouns" bson:"pronouns" db:"pronouns"`
 	// IsRemote indicates whether the profile is from a remote server or not.
-	IsRemote     bool                 `json:"is_remote" yaml:"isRemote" xml:"IsRemote" bson:"is_remote" db:"is_remote"`
-	Verification *ProfileVerification `json:"verification,omitempty" yaml:"verification" xml:"Verification" bson:"verification" db:"verification" gorm:"embedded,embeddedPrefix:verification_"`
-	Metadata     *ProfileMetadata     `json:"metadata,omitempty" yaml:"metadata" xml:"Metadata" bson:"metadata" db:"metadata" gorm:"embedded,embeddedPrefix:meta_"`
+	IsRemote     bool                `json:"is_remote" yaml:"isRemote" xml:"IsRemote" bson:"is_remote" db:"is_remote"`
+	Verification ProfileVerification `json:"verification" yaml:"verification" xml:"Verification" bson:"verification" db:"verification" gorm:"-"`
+	Metadata     ProfileMetadata     `json:"metadata" yaml:"metadata" xml:"Metadata" bson:"metadata" db:"metadata" gorm:"embedded;embeddedPrefix:meta_"`
 }

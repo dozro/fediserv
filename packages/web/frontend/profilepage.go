@@ -43,8 +43,12 @@ func profilepage(e *gin.Engine, scfg *config.ServerConfig) {
 			DisplayName: "PLACEHOLDER DISPLAY NAME",
 			UserName:    "placeholder_username",
 			Bio:         "PLACEHOLDER BIO",
-			Avatar: types.FSMediaFile{
-				FilePath: "placeholder_profile_pic.jpg",
+			Avatar: &types.Media{
+				File: &types.MediaFile{
+					FSMediaFile: &types.FSMediaFile{
+						FilePath: "placeholder_profile_pic.jpg",
+					},
+				},
 			},
 			Pronouns: "PLACEHOLDER PRONOUNS",
 		}
@@ -52,7 +56,7 @@ func profilepage(e *gin.Engine, scfg *config.ServerConfig) {
 		err := profileTpl.ExecuteTemplate(c.Writer, "base.tmpl", gin.H{
 			"Title":       fmt.Sprintf("Profile: %s", username),
 			"DisplayName": profileData.DisplayName,
-			"AvatarURL":   fmt.Sprintf("%s", profileData.Avatar.GetStaticUrl()),
+			"AvatarURL":   fmt.Sprintf("%s", profileData.Avatar.File.FSMediaFile.GetStaticUrl()),
 			"Bio":         profileData.Bio,
 			"Pronouns":    profileData.Pronouns,
 			"FediHandle":  fmt.Sprintf("@%s@%s", username, scfg.ServerName),

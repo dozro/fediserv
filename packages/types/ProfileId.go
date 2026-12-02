@@ -6,4 +6,4 @@
 
 package types
 
-type ProfileId string
+type ProfileId Id

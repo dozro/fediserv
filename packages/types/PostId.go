@@ -6,4 +6,4 @@
 
 package types
 
-type PostId string
+type PostId Id

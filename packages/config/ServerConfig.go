@@ -8,6 +8,7 @@ package config
 
 type ServerConfig struct {
 	ServerName             string                 `toml:"server_name" yaml:"server_name"`
+	DBConfig               DBConfig               `toml:"db" yaml:"db"`
 	Listening              []ListeningConfig      `toml:"listen" yaml:"listening"`
 	FederationRateLimit    int64                  `toml:"federation_rate_limit" yaml:"federation_rate_limit,omitempty"`
 	EnableTestingEndpoints bool                   `toml:"enable_testing_endpoints" yaml:"enable_testing_endpoints"`

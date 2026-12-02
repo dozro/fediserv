@@ -8,6 +8,7 @@ package starter
 
 import (
 	"git.gay/gofedi/fediserv/packages/config"
+	db2 "git.gay/gofedi/fediserv/packages/db"
 	"git.gay/gofedi/fediserv/packages/federation"
 	"git.gay/gofedi/fediserv/packages/web/frontend"
 	"github.com/sirupsen/logrus"
@@ -15,9 +16,12 @@ import (
 
 func startFor(scfg config.ServerConfig, cfg config.Configuration) {
 	logrus.Infof("starting http routing server for %s in own routine", scfg.ServerName)
-	go federation.FederationServer(scfg, &cfg)
+	db, dbErr := db2.OpenDBFor(&scfg, &cfg)
+	if dbErr != nil {
+		logrus.Fatalf("Failed to open database for %s: %v", scfg.ServerName, dbErr)
+	}
+	go federation.FederationServer(scfg, &cfg, db)
 	logrus.Infof("starting standalone monitoring server for %s in own routine", scfg.ServerName)
 	//go monitoring.ServerHealthcheckStandalone(&scfg)
-	//go db.MongoClientFor(scfg)
 	go frontend.StartWeb(&scfg)
 }

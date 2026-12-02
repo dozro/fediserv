@@ -7,12 +7,24 @@
 package http
 
 import (
+	"strings"
+
+	"git.gay/gofedi/fediserv/packages/config"
+	"git.gay/gofedi/fediserv/packages/federation/internals"
 	"github.com/gin-gonic/gin"
 )
 
-func WebfingerServer(serverAddress string, serverPort int) func(c *gin.Context) {
+func WebfingerServer(cnf config.ServerConfig) func(c *gin.Context) {
 	return func(c *gin.Context) {
-		requestedResource := c.Params.Get("resource")
-		// Do something with the requested resource, e.g., look it up in a databas
+		requestedResource, qS := c.Params.Get("resource")
+		if !qS {
+			c.JSON(400, gin.H{"error": "Missing resource parameter"})
+			return
+		}
+		if strings.HasPrefix(requestedResource, "acct:") {
+			acctId := strings.TrimPrefix(requestedResource, "acct:")
+			internals.UserResourceRequestHandler(acctId)
+		}
+
 	}
 }

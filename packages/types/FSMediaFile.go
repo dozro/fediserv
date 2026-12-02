@@ -7,7 +7,8 @@
 package types
 
 type FSMediaFile struct {
-	FilePath string `json:"file_path" yaml:"filePath" xml:"FilePath"`
+	Id       Id     `json:"id" yaml:"id" xml:"Id" gorm:"primaryKey"`
+	FilePath string `json:"file_path" yaml:"filePath" xml:"FilePath" gorm:"column:file_path,index"`
 }
 
 func (f FSMediaFile) GetStaticUrl() string {
