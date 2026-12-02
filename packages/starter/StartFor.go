@@ -8,14 +8,16 @@ package starter
 
 import (
 	"git.gay/gofedi/fediserv/packages/config"
+	"git.gay/gofedi/fediserv/packages/federation"
+	"git.gay/gofedi/fediserv/packages/web/frontend"
 	"github.com/sirupsen/logrus"
 )
 
 func startFor(scfg config.ServerConfig, cfg config.Configuration) {
 	logrus.Infof("starting http routing server for %s in own routine", scfg.ServerName)
-	go http_routing.StartFor(scfg, &cfg)
+	go federation.FederationServer(scfg, &cfg)
 	logrus.Infof("starting standalone monitoring server for %s in own routine", scfg.ServerName)
-	go monitoring.ServerHealthcheckStandalone(&scfg)
-	go db.MongoClientFor(scfg)
-	go web.StartWeb(&scfg)
+	//go monitoring.ServerHealthcheckStandalone(&scfg)
+	//go db.MongoClientFor(scfg)
+	go frontend.StartWeb(&scfg)
 }
