@@ -21,7 +21,12 @@ func CreateProfile(sn string, db *gorm.DB) func(c *gin.Context) {
 			return
 		}
 		logger.InfoLog(logger.ClientLog{Servername: sn, CurrentOp: "CreateProfile"}, "Received request to create profile with username %s", req.ProfileData.UserName)
-		cpd := profiles.CreateNewProfile(db, types.NewProfileData(req.ProfileData))
+		cpd, dbErr := profiles.CreateNewProfile(db, types.NewProfileData(req.ProfileData))
+		if dbErr != nil {
+			logger.ErrorLog(logger.ClientLog{Servername: sn, CurrentOp: "CreateProfile", ClientIP: c.ClientIP()}, "Error creating profile: %v", dbErr)
+			c.JSON(500, gin.H{"error": "Error creating profile"})
+			return
+		}
 		c.JSON(201, gin.H{"message": "Profile created successfully"})
 		logger.InfoLog(logger.ClientLog{Servername: sn, CurrentOp: "CreateProfile", ClientIP: c.ClientIP()}, "Profile created successfully with ID %s and username %s", cpd.ProfileId, cpd.UserName)
 	}

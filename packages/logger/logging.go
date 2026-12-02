@@ -78,6 +78,6 @@ func SecurityLog(logArgs LogBuilder, format string, args ...interface{}) {
 	logrus.Warn(logArgs.BuildLogString(format, args...))
 }
 
-func ErrrorLog(logArgs LogBuilder, format string, args ...interface{}) {
+func ErrorLog(logArgs LogBuilder, format string, args ...interface{}) {
 	logrus.Error(logArgs.BuildLogString(format, args...))
 }
