@@ -28,5 +28,5 @@ func startFor(scfg config.ServerConfig, cfg config.Configuration) {
 	}
 	logrus.Infof("starting standalone monitoring server for %s in own routine", scfg.ServerName)
 	//go monitoring.ServerHealthcheckStandalone(&scfg)
-	go frontend.StartWeb(&scfg)
+	go frontend.StartWeb(&scfg, db)
 }

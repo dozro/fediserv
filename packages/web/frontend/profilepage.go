@@ -20,49 +20,66 @@ import (
 	"net/http"
 
 	"git.gay/gofedi/fediserv/packages/config"
-	"git.gay/gofedi/fediserv/packages/types"
+	"git.gay/gofedi/fediserv/packages/internals/profiles"
+	"git.gay/gofedi/fediserv/packages/logger"
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
+	"gorm.io/gorm"
 )
 
-func profilepage(e *gin.Engine, scfg *config.ServerConfig) {
+func profilepage(e *gin.Engine, scfg *config.ServerConfig, db *gorm.DB) {
 	profileTpl, err := template.ParseFS(
 		templatesFS,
 		"templates/base.tmpl",
 		"templates/profile.tmpl",
 	)
 	if err != nil {
-		logrus.Fatal(err)
+		logger.ErrorLog(logger.FrontendLog{
+			Servername:  scfg.ServerName,
+			CurrentOp:   "parse profile template",
+			ClientIP:    "N/A",
+			CurrentSite: "profile",
+		}, "Failed to parse profile template: %v", err)
 	}
 	e.GET("/@:username", func(c *gin.Context) {
 		username := c.Param("username")
-		c.Status(http.StatusOK)
 
-		// dummy for now, will be replaced with actual data from the database
-		profileData := types.ProfileData{
-			DisplayName: "PLACEHOLDER DISPLAY NAME",
-			UserName:    "placeholder_username",
-			Bio:         "PLACEHOLDER BIO",
-			Avatar: &types.Media{
-				File: &types.MediaFile{
-					FSMediaFile: &types.FSMediaFile{
-						FilePath: "placeholder_profile_pic.jpg",
-					},
-				},
-			},
-			Pronouns: "PLACEHOLDER PRONOUNS",
+		profileData, err := profiles.GetProfileByUsername(db, username)
+		if err != nil {
+			logger.ErrorLog(logger.FrontendLog{
+				Servername:  scfg.ServerName,
+				CurrentOp:   "get profile data",
+				ClientIP:    c.ClientIP(),
+				CurrentSite: c.FullPath(),
+			}, "Failed to get profile data: %v", err)
+			c.AbortWithStatus(http.StatusNotFound)
+			return
 		}
 
-		err := profileTpl.ExecuteTemplate(c.Writer, "base.tmpl", gin.H{
+		var avatarUrl string
+		if profileData.Avatar != nil {
+			avatarUrl = profileData.Avatar.File.FSMediaFile.GetStaticUrl()
+		} else {
+			avatarUrl = ""
+		}
+
+		err = profileTpl.ExecuteTemplate(c.Writer, "base.tmpl", gin.H{
 			"Title":       fmt.Sprintf("Profile: %s", username),
 			"DisplayName": profileData.DisplayName,
-			"AvatarURL":   fmt.Sprintf("%s", profileData.Avatar.File.FSMediaFile.GetStaticUrl()),
+			"AvatarURL":   fmt.Sprintf("%s", avatarUrl),
 			"Bio":         profileData.Bio,
 			"Pronouns":    profileData.Pronouns,
 			"FediHandle":  fmt.Sprintf("@%s@%s", username, scfg.ServerName),
 		})
 		if err != nil {
+			logger.ErrorLog(logger.FrontendLog{
+				Servername:  scfg.ServerName,
+				CurrentOp:   "render profile",
+				ClientIP:    c.ClientIP(),
+				CurrentSite: c.FullPath(),
+			}, "Failed to render profile: %v", err)
 			logrus.WithError(err).Error("render profile")
 		}
+		c.Status(http.StatusOK)
 	})
 }

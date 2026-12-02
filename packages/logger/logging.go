@@ -50,6 +50,17 @@ type FedLog struct {
 	Auth             string
 }
 
+type FrontendLog struct {
+	Servername  string
+	CurrentOp   string
+	ClientIP    string
+	CurrentSite string
+}
+
+func (l FrontendLog) BuildLogString(format string, formatArgs ...interface{}) string {
+	return fmt.Sprintf("(%s for %s from %s on %s): %s", l.CurrentOp, l.Servername, l.ClientIP, l.CurrentSite, fmt.Sprintf(format, formatArgs...))
+}
+
 func (l NoFedLog) BuildLogString(format string, formatArgs ...interface{}) string {
 	return fmt.Sprintf("(%s for %s): %s", l.CurrentOp, l.Servername, fmt.Sprintf(format, formatArgs...))
 }

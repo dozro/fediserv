@@ -21,6 +21,7 @@ import (
 	"git.gay/gofedi/fediserv/packages/config"
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
+	"gorm.io/gorm"
 )
 
 //go:embed templates/*
@@ -32,14 +33,14 @@ var stylingFS embed.FS
 //go:embed static-assets/*
 var assetFS embed.FS
 
-func StartWeb(scfg *config.ServerConfig) {
+func StartWeb(scfg *config.ServerConfig, db *gorm.DB) {
 	router := gin.Default()
 	router.Use(gin.Recovery())
 
 	homepage(router, scfg)
-	profilepage(router, scfg)
+	profilepage(router, scfg, db)
 	serveAssets(router)
 
-	logrus.Infof("Starting web server on %s:%d", scfg.WebConfig.Listen.InterfaceAddress, scfg.WebConfig.Listen.Port)
+	logrus.Infof("Starting frontend web server on %s:%d", scfg.WebConfig.Listen.InterfaceAddress, scfg.WebConfig.Listen.Port)
 	go router.Run(fmt.Sprintf("%s:%d", scfg.WebConfig.Listen.InterfaceAddress, scfg.WebConfig.Listen.Port))
 }
