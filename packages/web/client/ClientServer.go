@@ -21,6 +21,7 @@ func StartClientServer(cnf config.ServerConfig, gcnf *config.Configuration, db *
 	router.Use(ApiKeyAuthChecker(&cnf.ClientConfig, cnf.ServerName))
 	ae := router.Group("/api/v1")
 	ae.POST("/profile", ProfileEndpoints.CreateProfile(cnf.ServerName, db))
+	ae.GET("/profile/@:username", ProfileEndpoints.GetProfileByUserName(cnf.ServerName, db))
 	err := router.Run(fmt.Sprintf("%s:%d", cnf.ClientConfig.Listening.InterfaceAddress, cnf.ClientConfig.Listening.Port))
 	if err != nil {
 		logrus.Fatal(err)

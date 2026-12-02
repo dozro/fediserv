@@ -7,7 +7,7 @@ import (
 	"gorm.io/gorm"
 )
 
-func GetProfileByUserName(db *gorm.DB, sn string) func(c *gin.Context) {
+func GetProfileByUserName(sn string, db *gorm.DB) func(c *gin.Context) {
 	return func(c *gin.Context) {
 		logger.DebugLog(logger.ClientLog{CurrentOp: "ProfileEndpoints", Servername: sn, ClientIP: c.ClientIP()}, "GetProfileByUserName called")
 		un, ex := c.Params.Get("username")
