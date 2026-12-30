@@ -13,7 +13,7 @@ import (
 type PostMetadata struct {
 	PostId         PostId    `json:"post_id" xml:"PostId" gorm:"primaryKey"`
 	PostedById     ProfileId `json:"user_id" xml:"UserId" gorm:"index"`
-	PostedBy       Profile   `json:"-" xml:"-" gorm:"foreignKey:PostedById;references:ProfileId;constraint:OnUpdate:CASCADE,OnDelete:SET NULL;"`
+	PostedBy       Profile   `json:"-" xml:"-" gorm:"foreignKey:PostedById;references:ProfileId;constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
 	FirstPublished time.Time `json:"first_published" gorm:"index"`
 	PublishedHere  time.Time `json:"published_here" gorm:"index,autoCreateTime"`
 }

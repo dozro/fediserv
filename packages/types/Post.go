@@ -5,5 +5,5 @@ type Post struct {
 	Title    string        `json:"title"`
 	Content  string        `json:"content"`
 	PostText Text `json:"post_text" gorm:"embedded;embeddedPrefix:text_"`
-	Metadata *PostMetadata `json:"metadata" gorm:"foreignKey:PostId;references:PostId"`
+	Metadata *PostMetadata `json:"metadata" gorm:"foreignKey:PostId;constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
 }

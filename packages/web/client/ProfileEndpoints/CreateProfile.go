@@ -1,6 +1,7 @@
 package ProfileEndpoints
 
 import (
+	"git.gay/gofedi/fediserv/packages/apcrypto"
 	"git.gay/gofedi/fediserv/packages/db/profiles"
 	"git.gay/gofedi/fediserv/packages/logger"
 	"git.gay/gofedi/fediserv/packages/types"
@@ -21,7 +22,16 @@ func CreateProfile(sn string, db *gorm.DB) func(c *gin.Context) {
 			return
 		}
 		logger.InfoLog(logger.ClientLog{Servername: sn, CurrentOp: "CreateProfile"}, "Received request to create profile with username %s", req.ProfileData.UserName)
-		cpd, dbErr := profiles.CreateNewProfile(db, types.NewProfileData(req.ProfileData))
+		privK, pubK, kE := apcrypto.GenerateActorKeyPair(4096)
+		if kE != nil {
+			logger.ErrorLog(logger.ClientLog{Servername: sn, CurrentOp: "CreateProfile", ClientIP: c.ClientIP()}, "Error generating keypair: %v", kE)
+			c.JSON(500, gin.H{"error": "Error generating keypair"})
+		}
+		pd := req.ProfileData
+		pd.KeyType = "RSA4096"
+		pd.PrivateKey = privK
+		pd.PublicKey = pubK
+		cpd, dbErr := profiles.CreateNewProfile(db, types.NewProfileData(pd))
 		if dbErr != nil {
 			logger.ErrorLog(logger.ClientLog{Servername: sn, CurrentOp: "CreateProfile", ClientIP: c.ClientIP()}, "Error creating profile: %v", dbErr)
 			c.JSON(500, gin.H{"error": "Error creating profile"})

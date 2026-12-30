@@ -38,11 +38,15 @@ type SimpleProfileDataStub struct {
 	UserName    string  `json:"user_name" yaml:"userName" xml:"UserName" bson:"user_name"`
 	DisplayName *string `json:"display_name,omitempty" yaml:"displayName" xml:"DisplayName" bson:"display_name"`
 	Bio         *string `json:"bio,omitempty" yaml:"bio" xml:"Bio" bson:"bio"`
+	PrivateKey string
+	PublicKey string
+	KeyType string
 }
 
 func NewProfileData(spds SimpleProfileDataStub) Profile {
+	pId := ProfileId(NewUUIDId())
 	return Profile{
-		ProfileId:   ProfileId(NewUUIDId()),
+		ProfileId:   pId,
 		DisplayName: helper.ConditionSelect(spds.DisplayName != nil, *spds.DisplayName, spds.UserName),
 		UserName:    spds.UserName,
 		Bio:         Text{
@@ -51,6 +55,13 @@ func NewProfileData(spds SimpleProfileDataStub) Profile {
 		Avatar:      nil,
 		AvatarId:    Id(""),
 		Pronouns:    "",
+		KeyPairs: []KeyPair{KeyPair{
+			Id: NewUUIDId(),
+			UserId: pId,
+			KeyType: spds.KeyType,
+			PublicKey: spds.PublicKey,
+			PrivateKey: spds.PrivateKey,
+		}},
 		IsRemote:    false,
 	}
 }
