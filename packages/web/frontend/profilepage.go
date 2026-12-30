@@ -20,7 +20,7 @@ import (
 	"net/http"
 
 	"git.gay/gofedi/fediserv/packages/config"
-	"git.gay/gofedi/fediserv/packages/internals/profiles"
+	"git.gay/gofedi/fediserv/packages/db/profiles"
 	"git.gay/gofedi/fediserv/packages/logger"
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"

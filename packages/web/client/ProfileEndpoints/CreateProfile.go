@@ -1,7 +1,7 @@
 package ProfileEndpoints
 
 import (
-	"git.gay/gofedi/fediserv/packages/internals/profiles"
+	"git.gay/gofedi/fediserv/packages/db/profiles"
 	"git.gay/gofedi/fediserv/packages/logger"
 	"git.gay/gofedi/fediserv/packages/types"
 	"github.com/gin-gonic/gin"

@@ -14,11 +14,19 @@ import (
 
 func autoMigrate(db *gorm.DB, sn string) error {
 	logger.DebugLog(logger.NoFedLog{Servername: sn, CurrentOp: "Auto-migrating database schema"}, "Auto-migrating database schema")
-	err := db.AutoMigrate(&types.ProfileData{})
+	err := db.AutoMigrate(&types.Profile{})
 	if err != nil {
 		return err
 	}
-	err = db.AutoMigrate(&types.PostData{})
+	err = db.AutoMigrate(&types.KeyPair{})
+	if err != nil {
+		return err
+	}
+	err = db.AutoMigrate(&types.ExternalMetaLink{})
+	if err != nil {
+		return err
+	}
+	err = db.AutoMigrate(&types.Post{})
 	if err != nil {
 		return err
 	}

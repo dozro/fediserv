@@ -6,8 +6,5 @@
 
 package types
 
-import "gorm.io/gorm"
-
 type ProfileVerification struct {
-	gorm.Model
 }
