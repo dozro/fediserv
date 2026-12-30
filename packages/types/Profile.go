@@ -18,7 +18,7 @@ type Profile struct {
 	// UserName is the handle
 	UserName    string    `json:"user_name" yaml:"userName" xml:"UserName" bson:"user_name" db:"user_name" gorm:"uniqueIndex"`
 	// Bio is a string that represents the user's bio. It may be empty if the user has not set a bio.
-	Bio string `json:"bio,omitempty" yaml:"bio" xml:"Bio" bson:"bio" db:"bio"`
+	Bio Text `json:"bio,omitempty" yaml:"bio" xml:"Bio" bson:"bio" gorm:"embedded;embeddedPrefix:bio_text_"`
 	// Avatar is a MediaFile that represents the user's profile picture.
 	// may be empty if the user has not set a profile picture.
 	Avatar   *Media `json:"profile_pic" yaml:"profilePic" xml:"ProfilePic" bson:"profile_pic" db:"profile_pic" gorm:"foreignKey:AvatarId;references:Id"`
@@ -45,7 +45,9 @@ func NewProfileData(spds SimpleProfileDataStub) Profile {
 		ProfileId:   ProfileId(NewUUIDId()),
 		DisplayName: helper.ConditionSelect(spds.DisplayName != nil, *spds.DisplayName, spds.UserName),
 		UserName:    spds.UserName,
-		Bio:         helper.ConditionSelect(spds.Bio != nil, *spds.Bio, ""),
+		Bio:         Text{
+			PlainText: helper.ConditionSelect(spds.Bio != nil, *spds.Bio, ""),
+		},
 		Avatar:      nil,
 		AvatarId:    Id(""),
 		Pronouns:    "",

@@ -30,6 +30,10 @@ func autoMigrate(db *gorm.DB, sn string) error {
 	if err != nil {
 		return err
 	}
+	err = db.AutoMigrate(&types.PostMetadata{})
+	if err != nil {
+		return err
+	}
 	err = db.AutoMigrate(&types.FSMediaFile{})
 	if err != nil {
 		return err
