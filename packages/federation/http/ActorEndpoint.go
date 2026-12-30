@@ -10,12 +10,18 @@ import (
 	"context"
 
 	"git.gay/gofedi/fediserv/packages/config"
+	"git.gay/gofedi/fediserv/packages/db/profiles"
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 )
 
 func ActorEndpoint(cnf config.ServerConfig, db *gorm.DB, ctx *context.Context) func(c *gin.Context) {
 	return func(c *gin.Context){
+		actorId := c.Param("actorId")
+		_, err := profiles.GetProfileById(db, actorId)
+		if err != nil {
+			c.AbortWithError(500, err)
+		}
 
 	}
 }

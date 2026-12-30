@@ -16,5 +16,5 @@ import (
 
 func WellKnownServer(ge *gin.Engine, cnf config.ServerConfig, db *gorm.DB, ctx *context.Context) {
 	wks := ge.Group("/.well-known")
-	wks.GET("/webfinger", WebfingerServer(cnf))
+	wks.GET("/webfinger", WebfingerServer(cnf, db))
 }

@@ -11,6 +11,7 @@ import (
 	"fmt"
 
 	"git.gay/gofedi/fediserv/packages/config"
+	"git.gay/gofedi/fediserv/packages/constants"
 	"git.gay/gofedi/fediserv/packages/federation/http"
 	"git.gay/gofedi/fediserv/packages/logger"
 	"github.com/gin-gonic/gin"
@@ -29,7 +30,7 @@ func FederationServer(cnf config.ServerConfig, gcnf *config.Configuration, db *g
 	router.Use(gin.Recovery())
 	router.Use(fedRatelimit)
 	http.WellKnownServer(router, cnf, db, &backgroundContext)
-	actG := router.Group("act")
+	actG := router.Group(constants.FedActorPath)
 	actG.GET(":actorId", http.ActorEndpoint(cnf, db, &backgroundContext))
 	err := router.Run(fmt.Sprintf("%s:%d", cnf.Listening[0].InterfaceAddress, cnf.Listening[0].Port))
 	if err != nil {

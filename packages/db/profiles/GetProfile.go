@@ -13,3 +13,12 @@ func GetProfileByUsername(db *gorm.DB, username string) (*types.Profile, error) 
 	}
 	return &profile, nil
 }
+
+func GetProfileById(db *gorm.DB, id string) (*types.Profile, error) {
+	var profile types.Profile
+	result := db.Where("id = ?", id).First(&profile)
+	if result.Error != nil {
+		return nil, result.Error
+	}
+	return &profile, nil
+}
