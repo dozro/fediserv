@@ -8,20 +8,58 @@ package http
 
 import (
 	"context"
+	"fmt"
+	"net/http"
 
 	"git.gay/gofedi/fediserv/packages/config"
+	"git.gay/gofedi/fediserv/packages/constants"
 	"git.gay/gofedi/fediserv/packages/db/profiles"
+	fedpathbuilder "git.gay/gofedi/fediserv/packages/federation/fed-path-builder"
+	"git.gay/gofedi/fediserv/packages/federation/types"
+	"git.gay/gofedi/fediserv/packages/federation/types/apcontext"
+	"git.gay/gofedi/fediserv/packages/helper"
 	"github.com/gin-gonic/gin"
+	"github.com/go-ap/jsonld"
 	"gorm.io/gorm"
 )
 
 func ActorEndpoint(cnf config.ServerConfig, db *gorm.DB, ctx *context.Context) func(c *gin.Context) {
 	return func(c *gin.Context){
 		actorId := c.Param("actorId")
-		_, err := profiles.GetProfileById(db, actorId)
+		p, err := profiles.GetProfileById(db, actorId)
 		if err != nil {
 			c.AbortWithError(500, err)
 		}
+		kp := p.KeyPairs[0]
+		pk := types.PublicKey{
+			ID: jsonld.IRI(fmt.Sprintf("%s#main-key", fedpathbuilder.ActorEndpointURLBuilder(cnf, p.ProfileId))),
+			Owner: fedpathbuilder.ActorEndpointIRIBuilder(cnf, p.ProfileId),
+			PublicKeyPem: kp.PublicKey,
+		}
+		payload := types.FedActor{
+			Context: jsonld.Context{
+					apcontext.ContextElementActivitystreams,
+					apcontext.ContextElementSecurity,
+				},
+			ID: jsonld.IRI(helper.UrlBuilder(cnf.ServerName, fmt.Sprintf("%s/%s", constants.FedActorPath, p.ProfileId))),
+			Type: "Person",
+			PreferredUsername: p.UserName,
+			Name: p.DisplayName,
+			Summary: p.Bio.PlainText,
 
+			Inbox: fedpathbuilder.ActorInboxIRIBuilder(cnf, p.ProfileId),
+			Outbox: fedpathbuilder.ActorOutboxIRIBuilder(cnf, p.ProfileId),
+			Followers: fedpathbuilder.ActorFollowersIRIBuilder(cnf, p.ProfileId),
+			Following: fedpathbuilder.ActorFollowingIRIBuilder(cnf, p.ProfileId),
+
+			PubKey: &pk,
+		}
+		raw, err := jsonld.Marshal(payload)
+		if err != nil {
+			c.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "marshal failed"})
+			return
+		}
+
+		c.Data(http.StatusOK, constants.JsonLdType, raw)
 	}
 }

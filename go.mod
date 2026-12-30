@@ -6,6 +6,7 @@ require (
 	codeberg.org/dozrye/golang_simpleconfig v1.0.0
 	github.com/emersion/go-jsonld v0.0.0-20170725170255-401cba701428
 	github.com/gin-gonic/gin v1.12.0
+	github.com/go-ap/jsonld v0.0.0-20261107170435-a7bb5ba3f894
 	github.com/sirupsen/logrus v1.9.4
 	github.com/tavsec/gin-healthcheck v1.7.20
 	github.com/ulule/limiter/v3 v3.11.2

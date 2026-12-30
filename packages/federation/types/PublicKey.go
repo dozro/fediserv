@@ -6,8 +6,10 @@
 
 package types
 
+import "github.com/go-ap/jsonld"
+
 type PublicKey struct {
-	ID           string `jsonld:"@id"`
-	Owner        string `jsonld:"https://w3id.org/security/v1#owner"`
+	ID           jsonld.IRI `jsonld:"@id"`
+	Owner        jsonld.IRI `jsonld:"https://w3id.org/security/v1#owner"`
 	PublicKeyPem string `jsonld:"https://w3id.org/security/v1#publicKeyPem"`
 }

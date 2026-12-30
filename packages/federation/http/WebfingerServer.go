@@ -15,6 +15,7 @@ import (
 	"git.gay/gofedi/fediserv/packages/config"
 	"git.gay/gofedi/fediserv/packages/constants"
 	"git.gay/gofedi/fediserv/packages/db/profiles"
+	fedpathbuilder "git.gay/gofedi/fediserv/packages/federation/fed-path-builder"
 	"git.gay/gofedi/fediserv/packages/federation/types"
 	"git.gay/gofedi/fediserv/packages/helper"
 	"github.com/gin-gonic/gin"
@@ -41,7 +42,7 @@ func WebfingerServer(cnf config.ServerConfig, db *gorm.DB) func(c *gin.Context) 
 				Links: []types.ActorFingerLink{
 					types.ActorFingerLink{
 						Rel: constants.SelfRel,
-						Href: helper.UrlBuilder(cnf.ServerName, fmt.Sprintf("%s/%s", constants.FedActorPath, p.ProfileId)),
+						Href: fedpathbuilder.ActorEndpointURLBuilder(cnf, p.ProfileId),
 						Type: constants.ActivityJsonType,
 					},
 					types.ActorFingerLink{
