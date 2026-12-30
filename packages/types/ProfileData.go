@@ -6,7 +6,9 @@
 
 package types
 
-import "git.gay/gofedi/fediserv/packages/helper"
+import (
+	"git.gay/gofedi/fediserv/packages/helper"
+)
 
 // ProfileData represents the profile information of a actor
 type ProfileData struct {
@@ -24,8 +26,10 @@ type ProfileData struct {
 	Pronouns string `json:"pronouns" yaml:"pronouns" xml:"Pronouns" bson:"pronouns" db:"pronouns"`
 	// IsRemote indicates whether the profile is from a remote server or not.
 	IsRemote     bool                `json:"is_remote" yaml:"isRemote" xml:"IsRemote" bson:"is_remote" db:"is_remote"`
-	Verification ProfileVerification `json:"verification" yaml:"verification" xml:"Verification" bson:"verification" db:"verification" gorm:"-"`
+	Verification ProfileVerification `json:"verification" yaml:"verification" xml:"Verification" bson:"verification" db:"verification" gorm:"embedded;embeddedPrefix:verification_"`
 	Metadata     ProfileMetadata     `json:"metadata" yaml:"metadata" xml:"Metadata" bson:"metadata" db:"metadata" gorm:"embedded;embeddedPrefix:meta_"`
+	MetaLinks []ExternalMetaLink `json:"meta_link" yaml:"MetaLink" xml:"MetaLink" bson:"meta_link" db:"meta_links" gorm:"foreignKey:Id"`
+	KeyPairs []KeyPair `json:"-" yaml:"-" bson:"key_pairs" db:"key_pairs" gorm:"foreignKey:UserId"`
 }
 
 type SimpleProfileDataStub struct {

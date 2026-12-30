@@ -10,7 +10,6 @@ type ProfileMetadata struct {
 	// IsBot indicates whether the profile is a bot or not.
 	IsBot         bool       `json:"is_bot" yaml:"isBot" xml:"IsBot" bson:"is_bot" db:"is_bot"`
 	ApprovedBy    *ProfileId `json:"approved_by,omitempty" yaml:"approvedBy" xml:"ApprovedBy" bson:"approved_by" db:"approved_by" gorm:"index"`
-	RemoteAliases []string   `json:"remote_aliases,omitempty" yaml:"remoteAliasses" xml:"RemoteAliasses" bson:"remote_aliasses" db:"remote_aliasses" gorm:"serializer:json"`
 	// CreatedAt is the time when the profile was created.
 	CreatedAt int64 `json:"created_at" yaml:"createdAt" xml:"CreatedAt" bson:"created_at" db:"created_at" gorm:"autoCreateTime"`
 	// ModifiedAt is the time when the profile was last modified.

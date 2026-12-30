@@ -13,7 +13,7 @@ type MediaFileI interface {
 }
 
 type MediaFile struct {
-	Id            Id           `json:"id" yaml:"id" xml:"Id" bson:"id" gorm:"primaryKey"`
+	Id            Id           `json:"id" yaml:"id" xml:"Id" bson:"_id" gorm:"primaryKey"`
 	Type          string       `json:"type" yaml:"type" xml:"Type" bson:"type"`
 	FSMediaFileId string       `json:"fs_media_file_id,omitempty" yaml:"fsMediaFileId,omitempty" xml:"FSMediaFileId,omitempty" bson:"fs_media_file_id,omitempty" gorm:"column:fs_media_file_id"`
 	FSMediaFile   *FSMediaFile `json:"fs_media_file,omitempty" yaml:"fsMediaFile,omitempty" xml:"FSMediaFile,omitempty" bson:"fs_media_file,omitempty" gorm:"foreignKey:FSMediaFileId;references:id"`

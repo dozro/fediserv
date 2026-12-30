@@ -7,7 +7,7 @@
 package types
 
 type FSMediaFile struct {
-	Id       Id     `json:"id" yaml:"id" xml:"Id" gorm:"primaryKey"`
+	Id       Id     `json:"id" yaml:"id" xml:"Id" gorm:"primaryKey" bson:"_id"`
 	FilePath string `json:"file_path" yaml:"filePath" xml:"FilePath" gorm:"column:file_path,index"`
 }
 

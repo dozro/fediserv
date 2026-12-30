@@ -6,7 +6,9 @@
 
 package types
 
-import "time"
+import (
+	"time"
+)
 
 type PostMetadata struct {
 	PostedBy       ProfileId `toml:"posted_by" yaml:"postedBy" json:"posted_by" bson:"posted_by" xml:"PostedBy" db:"author" gorm:"index"`

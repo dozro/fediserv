@@ -1,6 +1,8 @@
 package types
 
-import "time"
+import (
+	"time"
+)
 
 type Media struct {
 	Id         Id         `json:"id" yaml:"id" xml:"Id" bson:"id" gorm:"primaryKey"`

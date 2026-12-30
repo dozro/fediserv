@@ -7,6 +7,7 @@
 package federation
 
 import (
+	"context"
 	"fmt"
 
 	"git.gay/gofedi/fediserv/packages/config"
@@ -21,12 +22,15 @@ func FederationServer(cnf config.ServerConfig, gcnf *config.Configuration, db *g
 	if len(cnf.Listening) < 1 {
 		logrus.Fatalf("Missing listening config for %s", cnf.ServerName)
 	}
+	backgroundContext := context.Background()
 	logger.InfoLog(logger.NoFedLog{Servername: cnf.ServerName, CurrentOp: "Starting"}, "Starting server %s, listening on %s:%d", cnf.ServerName, cnf.Listening[0].InterfaceAddress, cnf.Listening[0].Port)
 	fedRatelimit := rateLimit(cnf.FederationRateLimit)
 	router := gin.Default()
 	router.Use(gin.Recovery())
 	router.Use(fedRatelimit)
-	http.WellKnownServer(router, cnf)
+	http.WellKnownServer(router, cnf, db, &backgroundContext)
+	actG := router.Group("act")
+	actG.GET(":actorId", http.ActorEndpoint(cnf, db, &backgroundContext))
 	err := router.Run(fmt.Sprintf("%s:%d", cnf.Listening[0].InterfaceAddress, cnf.Listening[0].Port))
 	if err != nil {
 		logrus.Fatal(err)

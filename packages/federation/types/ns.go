@@ -1,0 +1,12 @@
+// Copyright 2026 Rye
+//
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, you can obtain one at http://mozilla.org/MPL/2.0/.
+
+package types
+
+const (
+	nsAS  = "https://www.w3.org/ns/activitystreams#"
+	nsSec = "https://w3id.org/security/v1#"
+)
