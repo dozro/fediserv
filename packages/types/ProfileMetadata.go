@@ -15,4 +15,6 @@ type ProfileMetadata struct {
 	ManuallyApprovesFollowers bool `json:"manually_approves_followers" bson:"manually_approves_followers" db:"manually_approves_followers"`
 	// ModifiedAt is the time when the profile was last modified.
 	ModifiedAt int64 `json:"modified_at" yaml:"modifiedAt" xml:"ModifiedAt" bson:"modified_at" db:"modified_at" gorm:"autoUpdateTime"`
+	Discoverable bool
+	Indexable bool
 }

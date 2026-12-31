@@ -25,4 +25,6 @@ type FedActor struct {
 	PubKey  *PublicKey   `jsonld:"publicKey"`
 
 	ManuallyApprovesFollowers bool `jsonld:"manuallyApprovesFollowers"`
+	Indexable bool `jsonld:"indexable"`
+	Discoverable bool `jsonld:"discoverable"`
 }

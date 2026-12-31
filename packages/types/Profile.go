@@ -39,6 +39,8 @@ type SimpleProfileDataStub struct {
 	UserName    string  `json:"user_name" yaml:"userName" xml:"UserName" bson:"user_name"`
 	DisplayName *string `json:"display_name,omitempty" yaml:"displayName" xml:"DisplayName" bson:"display_name"`
 	Bio         *string `json:"bio,omitempty" yaml:"bio" xml:"Bio" bson:"bio"`
+	Indexable *bool `json:"indexable,omitempty" yaml:"indexable" xml:"indexable" bson:"indexable"`
+	Discoverable *bool `json:"discoverable,omitempty" yaml:"discoverable" xml:"discoverable" bson:"discoverable"`
 }
 
 func NewProfileData(spds SimpleProfileDataStub, privateKey, publicKey, keyType string) Profile {
@@ -63,5 +65,10 @@ func NewProfileData(spds SimpleProfileDataStub, privateKey, publicKey, keyType s
 		KeyPairs: []KeyPair{kP},
 		MainKeyPair: kP,
 		IsRemote:    false,
+		Metadata: ProfileMetadata{
+			Indexable: helper.ConditionSelect(spds.Indexable != nil, *spds.Indexable, false),
+			Discoverable: helper.ConditionSelect(spds.Discoverable != nil, *spds.Discoverable, false),
+		},
+
 	}
 }
