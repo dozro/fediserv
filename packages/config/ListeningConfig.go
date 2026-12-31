@@ -7,8 +7,8 @@
 package config
 
 type ListeningConfig struct {
-	Federation       bool   `toml:"enable_federation" yaml:"enable_federation"`
-	Port             int    `toml:"port" yaml:"port"`
-	InterfaceAddress string `toml:"interface_address" yaml:"interface_address"`
-	PublicAddress    string `toml:"public_address" yaml:"public_address"`
+	Federation       bool   `mapstructure:"enable_federation"`
+	Port             int    `mapstructure:"port"`
+	InterfaceAddress string `mapstructure:"interface_address"`
+	PublicAddress    string `mapstructure:"public_address"`
 }

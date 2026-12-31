@@ -2,14 +2,7 @@
 
 # configuration for the logger
 logger:
-  general:
-    level: 5
-  internal:
-    level: 5
-  federation:
-    level: 5
-  federation_client:
-    level: 5
+  log_level: 1
 
 enable_testing_endpoints: true
 

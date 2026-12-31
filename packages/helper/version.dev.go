@@ -21,6 +21,8 @@ var (
 	BuildDate string
 )
 
+const IsDevBuild = true
+
 func fallBack() {
 	if strings.TrimSpace(GitTag) != "" || strings.TrimSpace(GitCommit) != "" {
 		return

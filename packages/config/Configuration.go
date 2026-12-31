@@ -7,9 +7,15 @@
 package config
 
 type Configuration struct {
-	Version                string                 `toml:"version" yaml:"version"`
-	ServerConfig           []ServerConfig         `toml:"server" yaml:"server"`
-	LoggerConfig           LoggerConfig           `toml:"logger" yaml:"logger"`
-	MonitoringConfig       GlobalMonitoringConfig `toml:"monitoring" yaml:"monitoring"`
-	EnableTestingEndpoints bool                   `toml:"enable_testing_endpoints" yaml:"enable_testing_endpoints"`
+	Version                string                 `mapstructure:"version"`
+	ServerConfig           []ServerConfig         `mapstructure:"server"`
+	LoggerConfig           LoggerConfig           `mapstructure:"logger"`
+	MonitoringConfig       GlobalMonitoringConfig `mapstructure:"monitoring"`
+	EnableTestingEndpoints bool                   `mapstructure:"enable_testing_endpoints"`
+	// LimitConfig set limits to what is possible (global)
+	LimitConfig             LimitConfig   `mapstructure:"limits"`
+	ProductConfig           ProductConfig `mapstructure:"product"`
+	InternalConfigReadCheck string        `mapstructure:"internal_config_read_check"`
+	// WatchForConfigChanges will reload the application on config change TO-DO
+	WatchForConfigChanges bool `mapstructure:"watch_for_config_changes"`
 }

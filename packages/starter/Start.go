@@ -8,6 +8,7 @@ package starter
 
 import (
 	"git.gay/gofedi/fediserv/packages/config"
+	"git.gay/gofedi/fediserv/packages/helper"
 	"git.gay/gofedi/fediserv/packages/monitoring"
 	"git.gay/gofedi/fediserv/packages/routing"
 	"github.com/sirupsen/logrus"
@@ -15,8 +16,14 @@ import (
 
 func Start(cfg *config.Configuration) {
 	logrus.Info("Starting server")
+	if cfg == nil {
+		logrus.Panic("config is not allowed to be undefined")
+	}
 	logrus.Infof("Version: %s", cfg.Version)
-	logrusLevelSetter(cfg.LoggerConfig.LogLevel)
+	logrus.Infof("Say hi to %s", cfg.ProductConfig.CodeName)
+	if !helper.IsDevBuild {
+		logrusLevelSetter(cfg.LoggerConfig.LogLevel)
+	}
 	StartDbClient(cfg)
 	go routing.SetupInternalRouters(cfg)
 	for _, serverConfig := range cfg.ServerConfig {

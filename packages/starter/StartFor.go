@@ -16,7 +16,10 @@ import (
 )
 
 func startFor(scfg *config.ServerConfig, cfg *config.Configuration) {
-	logrus.Infof("starting http routing server for %s in own routine", scfg.ServerName)
+	if scfg == nil {
+		logrus.Fatal("The server configuration is undefined. I can't work without it. I will quit.")
+	}
+	logrus.Infof("starting partial server for %s in own routine", scfg.ServerName)
 	db, dbErr := db2.OpenDBFor(scfg, cfg)
 	if dbErr != nil {
 		logrus.Fatalf("Failed to open database for %s: %v", scfg.ServerName, dbErr)

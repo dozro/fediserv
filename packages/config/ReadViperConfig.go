@@ -30,8 +30,6 @@ var internalConfig []byte
 
 func ReadViperConfig() (*Configuration, error) {
 	v := viper.New()
-
-	// Load embedded defaults
 	v.SetConfigType("yaml")
 
 	homeDir, err := os.UserHomeDir()
@@ -39,15 +37,18 @@ func ReadViperConfig() (*Configuration, error) {
 		return nil, err
 	}
 
-	userConfig := filepath.Join(homeDir, ".odyssey.yaml")
+	userConfig := filepath.Join(homeDir, ".fediserv.yaml")
 
+	logrus.Info("loading user config")
 	if err := ensureDefaultOverrides(userConfig); err != nil {
 		return nil, err
 	}
 
+	logrus.Info("loading default config")
 	if err := v.ReadConfig(bytes.NewReader(defaultConfig)); err != nil {
 		return nil, err
 	}
+	logrus.Info("loading internal config")
 	if err := v.ReadConfig(bytes.NewReader(internalConfig)); err != nil {
 		return nil, err
 	}
@@ -74,6 +75,10 @@ func ReadViperConfig() (*Configuration, error) {
 	}
 
 	cfg.Version = helper.VersionString()
+
+	// TO-DO: watch config and reload on changes, see https://github.com/spf13/viper#watching-and-re-reading-config-files
+
+	logrus.Debugf("effective read configuration: %v", v.AllSettings())
 
 	return &cfg, nil
 }

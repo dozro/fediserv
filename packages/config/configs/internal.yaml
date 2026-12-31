@@ -1,0 +1,11 @@
+# mostly for internal stuff and might only temporarily
+
+limits:
+  max_remote_media_file_size: 5M
+
+product:
+  soft_name: fediserv
+  code_name: furrious fedilino
+
+internal_config_read_check: 583c7b
+watch_for_config_changes: false

@@ -10,15 +10,14 @@ import (
 	"time"
 
 	metaTypes "git.gay/gofedi/fediserv/packages/types/meta"
-	simplesTypes "git.gay/gofedi/fediserv/packages/types/simples"
 )
 
 type PostMetadata struct {
-	PostId         PostId                 `json:"post_id" xml:"PostId" gorm:"primaryKey"`
-	PostedById     ProfileId              `json:"user_id" xml:"UserId" gorm:"index"`
-	PostedBy       Profile                `json:"-" xml:"-" gorm:"foreignKey:PostedById;references:ProfileId;constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
-	Attribution    metaTypes.Attribution  `gorm:"embedded;embeddedPrefix:attribution_"`
-	FirstPublished time.Time              `json:"first_published" gorm:"index"`
-	PublishedHere  time.Time              `json:"published_here" gorm:"index,autoCreateTime"`
-	Hashtags       []simplesTypes.Hashtag `json:"hash_tags"`
+	PostId         PostId                `json:"post_id" xml:"PostId" gorm:"primaryKey"`
+	PostedById     ProfileId             `json:"user_id" xml:"UserId" gorm:"index"`
+	PostedBy       Profile               `json:"-" xml:"-" gorm:"foreignKey:PostedById;references:ProfileId;constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
+	Attribution    metaTypes.Attribution `gorm:"embedded;embeddedPrefix:attribution_"`
+	FirstPublished time.Time             `json:"first_published" gorm:"index"`
+	PublishedHere  time.Time             `json:"published_here" gorm:"index,autoCreateTime"`
+	//Hashtags       []simplesTypes.Hashtag `json:"hash_tags"`
 }

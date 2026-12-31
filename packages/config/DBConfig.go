@@ -6,9 +6,18 @@
 
 package config
 
-type DBConfig interface {
-	GetType() string
-	IsLocal() bool
-	GetDSN() string
-	ShouldAutomaticallyMigrate() bool
+type DBType string
+
+const (
+	DBSQLite DBType = "sqlite"
+)
+
+type DBConfig struct {
+	Type                DBType `mapstructure:"type"`
+	AutomaticMigrations bool   `mapstructure:"automatic_migrations"`
+	SqliteConfig        `mapstructure:"sqlite"`
+}
+
+type SqliteConfig struct {
+	Path string `mapstructure:"path"`
 }

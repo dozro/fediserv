@@ -7,5 +7,5 @@
 package config
 
 type LoggerConfig struct {
-	LogLevel int `toml:"log_level" yaml:"log_level"`
+	LogLevel int `mapstructure:"log_level"`
 }

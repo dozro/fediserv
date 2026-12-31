@@ -4,11 +4,14 @@
 # other values can be used to override defaults
 
 server:
+  # change the server name to your actual server name
   - server_name: fediserv.example.org
+    # database configuration
     db:
-      type: Sqlite
-      path: /tmp/fediserv.db
+      type: sqlite
       automatic_migrations: true
+      sqlite:
+        path: /tmp/fediserv.db
     listen:
       - interface_address: 0.0.0.0
         enable_federation: true

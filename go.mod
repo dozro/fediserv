@@ -3,6 +3,7 @@ module git.gay/gofedi/fediserv
 go 1.27.5
 
 require (
+	github.com/dustin/go-humanize v1.1.0
 	github.com/gin-gonic/gin v1.12.0
 	github.com/go-ap/jsonld v0.0.0-20261107170435-a7bb5ba3f894
 	github.com/sirupsen/logrus v1.9.4

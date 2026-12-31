@@ -13,7 +13,7 @@ import (
 
 type LocalMediaRepoConfig struct {
 	// BasePath to the local media repository
-	BasePath string `toml:"base_path" yaml:"basePath" json:"base_path" xml:"BasePath"`
+	BasePath string `mapstructure:"base_path"`
 }
 
 func (c *LocalMediaRepoConfig) IsLocal() bool {

@@ -5,3 +5,12 @@
 // file, you can obtain one at http://mozilla.org/MPL/2.0/.
 
 package ClientPostEndpoints
+
+import (
+	"git.gay/gofedi/fediserv/packages/config"
+	"gorm.io/gorm"
+)
+
+func CreatePost(scnf *config.ServerConfig, db *gorm.DB) {
+
+}
