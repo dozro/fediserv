@@ -18,7 +18,7 @@ type Profile struct {
 	// UserName is the handle
 	UserName    string    `json:"user_name" yaml:"userName" xml:"UserName" bson:"user_name" db:"user_name" gorm:"uniqueIndex"`
 	// Bio is a string that represents the user's bio. It may be empty if the user has not set a bio.
-	Bio Text `json:"bio,omitempty" yaml:"bio" xml:"Bio" bson:"bio" gorm:"embedded;embeddedPrefix:bio_text_"`
+	Bio Text `json:"bio" yaml:"bio" xml:"Bio" bson:"bio" gorm:"embedded;embeddedPrefix:bio_text_"`
 	// Avatar is a MediaFile that represents the user's profile picture.
 	// may be empty if the user has not set a profile picture.
 	Avatar   *Media `json:"profile_pic" yaml:"profilePic" xml:"ProfilePic" bson:"profile_pic" db:"profile_pic" gorm:"foreignKey:AvatarId;references:Id"`
@@ -35,6 +35,7 @@ type Profile struct {
 	MainKeyPair KeyPair `json:"-" yaml:"-" bson:"main_key_pair" db:"main_key_pair" gorm:"foreignKey:UserId"`
 }
 
+// SimpleProfileDataStub is what the client gives us in order to create a profile/user
 type SimpleProfileDataStub struct {
 	UserName    string  `json:"user_name" yaml:"userName" xml:"UserName" bson:"user_name"`
 	DisplayName *string `json:"display_name,omitempty" yaml:"displayName" xml:"DisplayName" bson:"display_name"`
