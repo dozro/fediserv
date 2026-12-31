@@ -14,7 +14,7 @@ import (
 
 	"git.gay/gofedi/fediserv/packages/config"
 	"git.gay/gofedi/fediserv/packages/constants"
-	"git.gay/gofedi/fediserv/packages/db/profiles"
+	ProfilesDb "git.gay/gofedi/fediserv/packages/db/profiles"
 	fedpathbuilder "git.gay/gofedi/fediserv/packages/federation/fed-path-builder"
 	"git.gay/gofedi/fediserv/packages/federation/types"
 	"git.gay/gofedi/fediserv/packages/helper"
@@ -37,7 +37,7 @@ func WebfingerServer(cnf config.ServerConfig, db *gorm.DB) func(c *gin.Context) 
 		if strings.HasPrefix(requestedResource, "acct:") {
 			handle := strings.TrimPrefix(requestedResource, "acct:")
 			handle = strings.TrimRight(handle, fmt.Sprintf("@%s", cnf.ServerName))
-			p, err := profiles.GetProfileByUsername(db, handle)
+			p, err := ProfilesDb.GetProfileByUsername(db, handle)
 			if err != nil {
 				c.AbortWithError(http.StatusInternalServerError, err)
 				return

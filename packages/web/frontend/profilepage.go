@@ -20,7 +20,7 @@ import (
 	"net/http"
 
 	"git.gay/gofedi/fediserv/packages/config"
-	"git.gay/gofedi/fediserv/packages/db/profiles"
+	ProfilesDb "git.gay/gofedi/fediserv/packages/db/profiles"
 	"git.gay/gofedi/fediserv/packages/logger"
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
@@ -44,7 +44,7 @@ func profilepage(e *gin.Engine, scfg *config.ServerConfig, db *gorm.DB) {
 	e.GET("/@:username", func(c *gin.Context) {
 		username := c.Param("username")
 
-		profileData, err := profiles.GetProfileByUsername(db, username)
+		profileData, err := ProfilesDb.GetProfileByUsername(db, username)
 		if err != nil {
 			logger.ErrorLog(logger.FrontendLog{
 				Servername:  scfg.ServerName,

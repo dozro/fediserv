@@ -7,7 +7,7 @@
 package ClientProfileEndpoints
 
 import (
-	"git.gay/gofedi/fediserv/packages/db/profiles"
+	ProfilesDb "git.gay/gofedi/fediserv/packages/db/profiles"
 	"git.gay/gofedi/fediserv/packages/logger"
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
@@ -21,7 +21,7 @@ func GetProfileByUserName(sn string, db *gorm.DB) func(c *gin.Context) {
 			c.JSON(400, gin.H{"error": "Missing username parameter"})
 			return
 		}
-		pd, err := profiles.GetProfileByUsername(db, un)
+		pd, err := ProfilesDb.GetProfileByUsername(db, un)
 		if err != nil {
 			c.JSON(404, gin.H{"error": "Profile not found"})
 			return

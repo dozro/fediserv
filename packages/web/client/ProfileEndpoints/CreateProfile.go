@@ -10,7 +10,7 @@ import (
 	"net/http"
 
 	"git.gay/gofedi/fediserv/packages/apcrypto"
-	"git.gay/gofedi/fediserv/packages/db/profiles"
+	ProfilesDb "git.gay/gofedi/fediserv/packages/db/profiles"
 	"git.gay/gofedi/fediserv/packages/logger"
 	"git.gay/gofedi/fediserv/packages/types"
 	"github.com/gin-gonic/gin"
@@ -36,7 +36,7 @@ func CreateProfile(sn string, db *gorm.DB) func(c *gin.Context) {
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error generating keypair"})
 		}
 		pd := req.ProfileData
-		cpd, dbErr := profiles.CreateNewProfile(db, types.NewProfileData(pd, privK, pubK, "RSA4096"))
+		cpd, dbErr := ProfilesDb.CreateNewProfile(db, types.NewProfileData(pd, privK, pubK, "RSA4096"))
 		if dbErr != nil {
 			logger.ErrorLog(logger.ClientLog{Servername: sn, CurrentOp: "CreateProfile", ClientIP: c.ClientIP()}, "Error creating profile: %v", dbErr)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error creating profile"})

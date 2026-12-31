@@ -13,7 +13,7 @@ import (
 
 	"git.gay/gofedi/fediserv/packages/config"
 	"git.gay/gofedi/fediserv/packages/constants"
-	"git.gay/gofedi/fediserv/packages/db/profiles"
+	ProfilesDb "git.gay/gofedi/fediserv/packages/db/profiles"
 	fedpathbuilder "git.gay/gofedi/fediserv/packages/federation/fed-path-builder"
 	"git.gay/gofedi/fediserv/packages/federation/types"
 	"git.gay/gofedi/fediserv/packages/federation/types/apcontext"
@@ -25,7 +25,7 @@ import (
 func ActorEndpoint(cnf config.ServerConfig, db *gorm.DB, ctx *context.Context) func(c *gin.Context) {
 	return func(c *gin.Context){
 		actorId := c.Param("actorId")
-		p, err := profiles.GetProfileById(db, actorId)
+		p, err := ProfilesDb.GetProfileById(db, actorId)
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
 			return
