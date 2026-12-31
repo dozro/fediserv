@@ -11,5 +11,5 @@ import "github.com/go-ap/jsonld"
 var ContextElementSharkeyNs = jsonld.ContextElement{Term: "sk", IRI: jsonld.IRI("https://joinsharkey.org/ns#")}
 var ContextElementSharkeyEnableRSS = jsonld.ContextElement{Term: "enableRss", IRI: jsonld.IRI("sk:enableRss")}
 var ContextElementSharkeyHideOnlineStatus = jsonld.ContextElement{Term: "hideOnlineStatus", IRI: jsonld.IRI("sk:hideOnlineStatus")}
-var ContextElementSharkeyListenbrainz = jsonld.ContextElement{Term: "listenbrainz", IRI: jsonld.IRI("sk:hideOnlineStatus")}
+var ContextElementSharkeyListenbrainz = jsonld.ContextElement{Term: "listenbrainz", IRI: jsonld.IRI("sk:listenbrainz")}
 var ContextElementSharkeyBackgroundUrl = jsonld.ContextElement{Term: "backgroundUrl", IRI: jsonld.IRI("sk:backgroundUrl")}
