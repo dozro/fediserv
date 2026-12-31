@@ -74,6 +74,7 @@ func ActorEndpoint(cnf config.ServerConfig, db *gorm.DB, ctx *context.Context) f
 					apcontext.ContextElementShowMedia,
 					apcontext.ContextElementGtsNs,
 					apcontext.ContextElementGtsCanQuote,
+					apcontext.ContextElementHashtag,
 				},
 			ID: fedpathbuilder.ActorEndpointIRIBuilder(cnf, p.ProfileId),
 			Type: pType,
