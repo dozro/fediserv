@@ -47,11 +47,11 @@ func ReadConfig() Configuration {
 			InterfaceAddress: "0.0.0.0",
 			PublicAddress:    *serverAddr,
 		}},
-		FederationRateLimit:    int64(*fedRateLimit),
+		FederationRateLimit: int64(*fedRateLimit),
 		MonitoringConfig: ServerMonitoringConfig{
 			// Enabled:                     *monitoringEnabled,
-			Enabled:                     true,
-			ServeAlong:                  false,
+			Enabled:    true,
+			ServeAlong: false,
 		},
 		WebConfig: WebConfig{
 			Enabled: true,
@@ -82,7 +82,7 @@ func ReadConfig() Configuration {
 			LogLevel: *logLevel,
 		},
 		MonitoringConfig: GlobalMonitoringConfig{
-			Enabled:                     true,
+			Enabled: true,
 		},
 	}
 }

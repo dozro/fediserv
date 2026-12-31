@@ -7,9 +7,9 @@
 package config
 
 type Configuration struct {
-	Version          string                 `toml:"version" yaml:"version"`
-	ServerConfig     []ServerConfig         `toml:"server" yaml:"server"`
-	LoggerConfig     LoggerConfig           `toml:"logger" yaml:"logger"`
-	MonitoringConfig GlobalMonitoringConfig `toml:"monitoring" yaml:"monitoring"`
+	Version                string                 `toml:"version" yaml:"version"`
+	ServerConfig           []ServerConfig         `toml:"server" yaml:"server"`
+	LoggerConfig           LoggerConfig           `toml:"logger" yaml:"logger"`
+	MonitoringConfig       GlobalMonitoringConfig `toml:"monitoring" yaml:"monitoring"`
 	EnableTestingEndpoints bool                   `toml:"enable_testing_endpoints" yaml:"enable_testing_endpoints"`
 }

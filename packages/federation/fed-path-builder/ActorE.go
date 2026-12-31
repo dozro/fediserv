@@ -11,11 +11,11 @@ import (
 	"github.com/go-ap/jsonld"
 )
 
-func ActorEndpointURLBuilder(cnf *config.ServerConfig, actorId types.ProfileId) *url.URL{
+func ActorEndpointURLBuilder(cnf *config.ServerConfig, actorId types.ProfileId) *url.URL {
 	return helper.UrlBuilder(cnf.ServerName, fmt.Sprintf("%s/%s", constants.FedActorPath, actorId))
 }
 
-func ActorEndpointIRIBuilder(cnf *config.ServerConfig, actorId types.ProfileId) jsonld.IRI{
+func ActorEndpointIRIBuilder(cnf *config.ServerConfig, actorId types.ProfileId) jsonld.IRI {
 	return jsonld.IRI(ActorEndpointURLBuilder(cnf, actorId).String())
 }
 

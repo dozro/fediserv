@@ -50,12 +50,12 @@ func WebfingerServer(cnf *config.ServerConfig, db *gorm.DB) func(c *gin.Context)
 				},
 				Links: []types.ActorFingerLink{
 					types.ActorFingerLink{
-						Rel: constants.SelfRel,
+						Rel:  constants.SelfRel,
 						Href: fedpathbuilder.ActorEndpointURLBuilder(cnf, p.ProfileId).String(),
 						Type: constants.ActivityJsonType,
 					},
 					types.ActorFingerLink{
-						Rel: constants.ProfilePageRel,
+						Rel:  constants.ProfilePageRel,
 						Href: helper.UrlBuilder(cnf.ServerName, fmt.Sprintf("%s/%s", constants.UiActorPath, p.UserName)).String(),
 						Type: constants.HtmlType,
 					},
@@ -69,7 +69,6 @@ func WebfingerServer(cnf *config.ServerConfig, db *gorm.DB) func(c *gin.Context)
 
 			c.Data(http.StatusOK, "application/jrd+json; charset=utf-8", raw)
 		}
-
 
 	}
 }

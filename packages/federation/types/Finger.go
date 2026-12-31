@@ -13,7 +13,7 @@ type ActorFingerLink struct {
 }
 
 type ActorFinger struct {
-	Subject string   `json:"subject"`
-	Aliases []string `json:"aliases"`
-	Links   []ActorFingerLink   `json:"links"`
+	Subject string            `json:"subject"`
+	Aliases []string          `json:"aliases"`
+	Links   []ActorFingerLink `json:"links"`
 }

@@ -23,7 +23,7 @@ import (
 )
 
 func ActorEndpoint(cnf *config.ServerConfig, db *gorm.DB, ctx *context.Context) func(c *gin.Context) {
-	return func(c *gin.Context){
+	return func(c *gin.Context) {
 		actorId := c.Param("actorId")
 		p, err := ProfilesDb.GetProfileById(db, actorId)
 		if err != nil {
@@ -35,8 +35,8 @@ func ActorEndpoint(cnf *config.ServerConfig, db *gorm.DB, ctx *context.Context) 
 		}
 		kp := p.MainKeyPair
 		pk := types.PublicKey{
-			ID: jsonld.IRI(fmt.Sprintf("%s#main-key", fedpathbuilder.ActorEndpointURLBuilder(cnf, p.ProfileId))),
-			Owner: fedpathbuilder.ActorEndpointIRIBuilder(cnf, p.ProfileId),
+			ID:           jsonld.IRI(fmt.Sprintf("%s#main-key", fedpathbuilder.ActorEndpointURLBuilder(cnf, p.ProfileId))),
+			Owner:        fedpathbuilder.ActorEndpointIRIBuilder(cnf, p.ProfileId),
 			PublicKeyPem: kp.PublicKey,
 		}
 		var pType string
@@ -47,52 +47,52 @@ func ActorEndpoint(cnf *config.ServerConfig, db *gorm.DB, ctx *context.Context) 
 		}
 		payload := types.FedActor{
 			Context: jsonld.Context{
-					apcontext.ContextElementActivitystreams,
-					apcontext.ContextElementSecurity,
-					apcontext.ContextElementManuallyApprovesFollowers,
-					apcontext.ContextElementFedibirdNs,
-					apcontext.ContextElementQuoteUri,
-					apcontext.ContextElementQuoteUrl,
-					apcontext.ContextElementToot,
-					apcontext.ContextElementDiscoverable,
-					apcontext.ContextElementEmoji,
-					apcontext.ContextElementIndexable,
-					apcontext.ContextElementFeatured,
-					apcontext.ContextElementMisskeyNs,
-					apcontext.ContextElementSchemaNs,
-					apcontext.ContextElementIsCat,
-					apcontext.ContextElementFirefishNs,
-					apcontext.ContextElementSpeakAsCat,
-					apcontext.ContextElementSharkeyNs,
-					apcontext.ContextElementSharkeyEnableRSS,
-					apcontext.ContextElementSharkeyHideOnlineStatus,
-					apcontext.ContextElementSharkeyBackgroundUrl,
-					apcontext.ContextElementSharkeyListenbrainz,
-					apcontext.ContextElementMemorial,
-					apcontext.ContextElementShowFeatured,
-					apcontext.ContextElementSuspended,
-					apcontext.ContextElementShowMedia,
-					apcontext.ContextElementGtsNs,
-					apcontext.ContextElementGtsCanQuote,
-					apcontext.ContextElementHashtag,
-					apcontext.ContextElementFedisurfNs,
-				},
-			ID: fedpathbuilder.ActorEndpointIRIBuilder(cnf, p.ProfileId),
-			Type: pType,
+				apcontext.ContextElementActivitystreams,
+				apcontext.ContextElementSecurity,
+				apcontext.ContextElementManuallyApprovesFollowers,
+				apcontext.ContextElementFedibirdNs,
+				apcontext.ContextElementQuoteUri,
+				apcontext.ContextElementQuoteUrl,
+				apcontext.ContextElementToot,
+				apcontext.ContextElementDiscoverable,
+				apcontext.ContextElementEmoji,
+				apcontext.ContextElementIndexable,
+				apcontext.ContextElementFeatured,
+				apcontext.ContextElementMisskeyNs,
+				apcontext.ContextElementSchemaNs,
+				apcontext.ContextElementIsCat,
+				apcontext.ContextElementFirefishNs,
+				apcontext.ContextElementSpeakAsCat,
+				apcontext.ContextElementSharkeyNs,
+				apcontext.ContextElementSharkeyEnableRSS,
+				apcontext.ContextElementSharkeyHideOnlineStatus,
+				apcontext.ContextElementSharkeyBackgroundUrl,
+				apcontext.ContextElementSharkeyListenbrainz,
+				apcontext.ContextElementMemorial,
+				apcontext.ContextElementShowFeatured,
+				apcontext.ContextElementSuspended,
+				apcontext.ContextElementShowMedia,
+				apcontext.ContextElementGtsNs,
+				apcontext.ContextElementGtsCanQuote,
+				apcontext.ContextElementHashtag,
+				apcontext.ContextElementFedisurfNs,
+			},
+			ID:                fedpathbuilder.ActorEndpointIRIBuilder(cnf, p.ProfileId),
+			Type:              pType,
 			PreferredUsername: p.UserName,
-			Name: p.DisplayName,
-			Summary: p.Bio.PlainText,
+			Name:              p.DisplayName,
+			Summary:           p.Bio.PlainText,
 
-			Inbox: fedpathbuilder.ActorInboxIRIBuilder(cnf, p.ProfileId),
-			Outbox: fedpathbuilder.ActorOutboxIRIBuilder(cnf, p.ProfileId),
+			Inbox:     fedpathbuilder.ActorInboxIRIBuilder(cnf, p.ProfileId),
+			Outbox:    fedpathbuilder.ActorOutboxIRIBuilder(cnf, p.ProfileId),
 			Followers: fedpathbuilder.ActorFollowersIRIBuilder(cnf, p.ProfileId),
 			Following: fedpathbuilder.ActorFollowingIRIBuilder(cnf, p.ProfileId),
 
 			PubKey: &pk,
 
 			ManuallyApprovesFollowers: p.Metadata.ManuallyApprovesFollowers,
-			Discoverable: p.Metadata.Discoverable,
-			Indexable: p.Metadata.Indexable,
+			Discoverable:              p.Metadata.Discoverable,
+			Indexable:                 p.Metadata.Indexable,
 		}
 		raw, err := jsonld.Marshal(payload)
 		if err != nil {

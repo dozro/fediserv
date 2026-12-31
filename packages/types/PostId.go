@@ -6,4 +6,6 @@
 
 package types
 
-type PostId Id
+import simplesTypes "git.gay/gofedi/fediserv/packages/types/simples"
+
+type PostId simplesTypes.Id

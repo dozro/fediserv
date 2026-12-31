@@ -7,5 +7,5 @@
 package config
 
 type SecurityConfig struct {
-	ApiKey                 string                 `toml:"api_key" yaml:"api_key,omitempty"`
+	ApiKey string `toml:"api_key" yaml:"api_key,omitempty"`
 }

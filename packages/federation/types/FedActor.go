@@ -9,9 +9,9 @@ package types
 import "github.com/go-ap/jsonld"
 
 type FedActor struct {
-	ID      jsonld.IRI       `jsonld:"@id"`
+	ID                jsonld.IRI     `jsonld:"@id"`
 	Context           jsonld.Context `jsonld:"@context"`
-	Type              string         `jsonld:"type"`              // e.g., "Person", "Service", "Application"
+	Type              string         `jsonld:"type"` // e.g., "Person", "Service", "Application"
 	PreferredUsername string         `jsonld:"preferredUsername"`
 	Name              string         `jsonld:"name,omitempty"`
 	Summary           string         `jsonld:"summary,omitempty"`
@@ -22,9 +22,9 @@ type FedActor struct {
 	Followers jsonld.IRI `jsonld:"followers,omitempty"`
 	Following jsonld.IRI `jsonld:"following,omitempty"`
 
-	PubKey  *PublicKey   `jsonld:"publicKey"`
+	PubKey *PublicKey `jsonld:"publicKey"`
 
 	ManuallyApprovesFollowers bool `jsonld:"manuallyApprovesFollowers"`
-	Indexable bool `jsonld:"indexable"`
-	Discoverable bool `jsonld:"discoverable"`
+	Indexable                 bool `jsonld:"indexable"`
+	Discoverable              bool `jsonld:"discoverable"`
 }

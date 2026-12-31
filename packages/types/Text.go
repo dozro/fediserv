@@ -8,5 +8,5 @@ package types
 
 type Text struct {
 	PlainText string
-	HtmlText string
+	HtmlText  string
 }

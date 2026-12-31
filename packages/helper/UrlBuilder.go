@@ -7,7 +7,7 @@ import (
 func UrlBuilder(serverName, path string) *url.URL {
 	return &url.URL{
 		Scheme: "https",
-		Host: serverName,
-		Path: path,
+		Host:   serverName,
+		Path:   path,
 	}
 }

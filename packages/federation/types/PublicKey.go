@@ -11,5 +11,5 @@ import "github.com/go-ap/jsonld"
 type PublicKey struct {
 	ID           jsonld.IRI `jsonld:"@id"`
 	Owner        jsonld.IRI `jsonld:"https://w3id.org/security/v1#owner"`
-	PublicKeyPem string `jsonld:"https://w3id.org/security/v1#publicKeyPem"`
+	PublicKeyPem string     `jsonld:"https://w3id.org/security/v1#publicKeyPem"`
 }

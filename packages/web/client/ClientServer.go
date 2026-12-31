@@ -27,7 +27,7 @@ func StartClientServer(cnf *config.ServerConfig, gcnf *config.Configuration, db 
 	router.Use(gin.Recovery())
 	router.Use(ApiKeyAuthChecker(cnf, cnf.ServerName))
 	ae := router.Group("/api/v1")
-	ae.GET("/ping", func(ctx *gin.Context) {ctx.JSON(http.StatusOK, gin.H{"message": "pong"})})
+	ae.GET("/ping", func(ctx *gin.Context) { ctx.JSON(http.StatusOK, gin.H{"message": "pong"}) })
 	ae.POST("/profile", ClientProfileEndpoints.CreateProfile(cnf.ServerName, db))
 	ae.GET("/profile/@:username", ClientProfileEndpoints.GetProfileByUserName(cnf.ServerName, db))
 	err := router.Run(fmt.Sprintf("%s:%d", cnf.ClientConfig.Listening.InterfaceAddress, cnf.ClientConfig.Listening.Port))

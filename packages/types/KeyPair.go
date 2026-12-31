@@ -6,11 +6,12 @@
 
 package types
 
+import simplesTypes "git.gay/gofedi/fediserv/packages/types/simples"
 
 type KeyPair struct {
-	Id Id `json:"id" yaml:"id" xml:"Id" gorm:"primaryKey" bson:"_id"`
-	UserId ProfileId `json:"user_id" xml:"UserId" gorm:"index" bson:"user_id"`
-	KeyType string `json:"key_type" xml:"KeyType" db:"key_type" bson:"key_type"`
-	PublicKey string `json:"public_key" xml:"PublicKey" db:"public_key"`
-	PrivateKey string `json:"-" xml:"-" db:"private_key"`
+	Id         simplesTypes.Id `json:"id" yaml:"id" xml:"Id" gorm:"primaryKey" bson:"_id"`
+	UserId     ProfileId       `json:"user_id" xml:"UserId" gorm:"index" bson:"user_id"`
+	KeyType    string          `json:"key_type" xml:"KeyType" db:"key_type" bson:"key_type"`
+	PublicKey  string          `json:"public_key" xml:"PublicKey" db:"public_key"`
+	PrivateKey string          `json:"-" xml:"-" db:"private_key"`
 }

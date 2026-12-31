@@ -6,4 +6,6 @@
 
 package types
 
-type ProfileId Id
+import simplesTypes "git.gay/gofedi/fediserv/packages/types/simples"
+
+type ProfileId simplesTypes.Id
