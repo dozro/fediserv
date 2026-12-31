@@ -6,7 +6,10 @@
 
 package types
 
-import "github.com/go-ap/jsonld"
+import (
+	"git.gay/gofedi/fediserv/packages/ns"
+	"github.com/go-ap/jsonld"
+)
 
 type FedActor struct {
 	ID                jsonld.IRI     `jsonld:"@id"`
@@ -24,7 +27,9 @@ type FedActor struct {
 
 	PubKey *PublicKey `jsonld:"publicKey"`
 
-	ManuallyApprovesFollowers bool `jsonld:"manuallyApprovesFollowers"`
-	Indexable                 bool `jsonld:"indexable"`
-	Discoverable              bool `jsonld:"discoverable"`
+	ManuallyApprovesFollowers bool         `jsonld:"manuallyApprovesFollowers"`
+	Indexable                 bool         `jsonld:"indexable"`
+	Discoverable              bool         `jsonld:"discoverable"`
+	Url                       []jsonld.IRI `jsonld:"url"`
+	ns.RobotsPolicy           `jsonld:"robots"`
 }

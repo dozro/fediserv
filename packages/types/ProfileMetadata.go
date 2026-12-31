@@ -6,6 +6,8 @@
 
 package types
 
+import "git.gay/gofedi/fediserv/packages/ns"
+
 type ProfileMetadata struct {
 	// IsBot indicates whether the profile is a bot or not.
 	IsBot      bool       `json:"is_bot" yaml:"isBot" xml:"IsBot" bson:"is_bot" db:"is_bot"`
@@ -17,4 +19,5 @@ type ProfileMetadata struct {
 	ModifiedAt   int64 `json:"modified_at" yaml:"modifiedAt" xml:"ModifiedAt" bson:"modified_at" db:"modified_at" gorm:"autoUpdateTime"`
 	Discoverable bool
 	Indexable    bool
+	ns.RobotsPolicy
 }

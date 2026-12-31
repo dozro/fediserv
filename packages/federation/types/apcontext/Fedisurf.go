@@ -9,3 +9,4 @@ package apcontext
 import "github.com/go-ap/jsonld"
 
 var ContextElementFedisurfNs = jsonld.ContextElement{Term: "fedisurf", IRI: jsonld.IRI("https://fedisurf.k4tz.de/ns#")}
+var ContextElementFsRobots = jsonld.ContextElement{Term: "robots", IRI: jsonld.IRI("fedisurf:RobotsPolicy")}

@@ -9,6 +9,7 @@ package types
 import (
 	"time"
 
+	"git.gay/gofedi/fediserv/packages/ns"
 	metaTypes "git.gay/gofedi/fediserv/packages/types/meta"
 )
 
@@ -20,5 +21,5 @@ type PostMetadata struct {
 	FirstPublished time.Time             `json:"first_published" gorm:"index"`
 	PublishedHere  time.Time             `json:"published_here" gorm:"index,autoCreateTime"`
 	//Hashtags       []simplesTypes.Hashtag `json:"hash_tags"`
-
+	ns.RobotsPolicy
 }

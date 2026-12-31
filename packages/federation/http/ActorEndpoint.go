@@ -94,6 +94,7 @@ func ActorGetEndpoint(cnf *config.ServerConfig, db *gorm.DB, ctx *context.Contex
 			ManuallyApprovesFollowers: p.Metadata.ManuallyApprovesFollowers,
 			Discoverable:              p.Metadata.Discoverable,
 			Indexable:                 p.Metadata.Indexable,
+			RobotsPolicy:              p.Metadata.RobotsPolicy,
 		}
 		raw, err := jsonld.Marshal(payload)
 		if err != nil {
