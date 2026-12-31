@@ -12,7 +12,7 @@ import (
 
 // Profile represents the profile information of a actor
 type Profile struct {
-	ProfileId   ProfileId `json:"profile_id" yaml:"profileId" xml:"ProfileId" bson:"profile_id" db:"id" gorm:"primaryKey"`
+	ProfileId   ProfileId `json:"profile_id" yaml:"profileId" xml:"ProfileId" bson:"profile_id" db:"profile_id" gorm:"primaryKey"`
 	// DisplayName defines how the Actor is displayed
 	DisplayName string    `json:"display_name" yaml:"displayName" xml:"DisplayName" bson:"display_name" db:"display_name"`
 	// UserName is the handle
@@ -32,19 +32,24 @@ type Profile struct {
 	Metadata     ProfileMetadata     `json:"metadata" yaml:"metadata" xml:"Metadata" bson:"metadata" db:"metadata" gorm:"embedded;embeddedPrefix:meta_"`
 	MetaLinks []ExternalMetaLink `json:"meta_link" yaml:"MetaLink" xml:"MetaLink" bson:"meta_link" db:"meta_links" gorm:"foreignKey:Id"`
 	KeyPairs []KeyPair `json:"-" yaml:"-" bson:"key_pairs" db:"key_pairs" gorm:"foreignKey:UserId"`
+	MainKeyPair KeyPair `json:"-" yaml:"-" bson:"main_key_pair" db:"main_key_pair" gorm:"foreignKey:UserId"`
 }
 
 type SimpleProfileDataStub struct {
 	UserName    string  `json:"user_name" yaml:"userName" xml:"UserName" bson:"user_name"`
 	DisplayName *string `json:"display_name,omitempty" yaml:"displayName" xml:"DisplayName" bson:"display_name"`
 	Bio         *string `json:"bio,omitempty" yaml:"bio" xml:"Bio" bson:"bio"`
-	PrivateKey string
-	PublicKey string
-	KeyType string
 }
 
-func NewProfileData(spds SimpleProfileDataStub) Profile {
+func NewProfileData(spds SimpleProfileDataStub, privateKey, publicKey, keyType string) Profile {
 	pId := ProfileId(NewUUIDId())
+	kP := KeyPair{
+		Id: NewUUIDId(),
+		UserId: pId,
+		KeyType: keyType,
+		PublicKey: publicKey,
+		PrivateKey: privateKey,
+	}
 	return Profile{
 		ProfileId:   pId,
 		DisplayName: helper.ConditionSelect(spds.DisplayName != nil, *spds.DisplayName, spds.UserName),
@@ -55,13 +60,8 @@ func NewProfileData(spds SimpleProfileDataStub) Profile {
 		Avatar:      nil,
 		AvatarId:    Id(""),
 		Pronouns:    "",
-		KeyPairs: []KeyPair{KeyPair{
-			Id: NewUUIDId(),
-			UserId: pId,
-			KeyType: spds.KeyType,
-			PublicKey: spds.PublicKey,
-			PrivateKey: spds.PrivateKey,
-		}},
+		KeyPairs: []KeyPair{kP},
+		MainKeyPair: kP,
 		IsRemote:    false,
 	}
 }

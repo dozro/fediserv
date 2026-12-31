@@ -18,36 +18,45 @@ import (
 	fedpathbuilder "git.gay/gofedi/fediserv/packages/federation/fed-path-builder"
 	"git.gay/gofedi/fediserv/packages/federation/types"
 	"git.gay/gofedi/fediserv/packages/helper"
+	"git.gay/gofedi/fediserv/packages/patterns"
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 )
 
 func WebfingerServer(cnf config.ServerConfig, db *gorm.DB) func(c *gin.Context) {
 	return func(c *gin.Context) {
-		requestedResource, qS := c.Params.Get("resource")
+		requestedResource, qS := c.GetQuery("resource")
 		if !qS {
-			c.JSON(400, gin.H{"error": "Missing resource parameter"})
+			c.JSON(http.StatusNotAcceptable, gin.H{"error": "Missing resource parameter"})
+			return
+		}
+		if !patterns.WFAccountIdentifierRegex.MatchString(requestedResource) {
+			c.AbortWithStatus(http.StatusTeapot)
 			return
 		}
 		if strings.HasPrefix(requestedResource, "acct:") {
 			handle := strings.TrimPrefix(requestedResource, "acct:")
+			handle = strings.TrimRight(handle, fmt.Sprintf("@%s", cnf.ServerName))
 			p, err := profiles.GetProfileByUsername(db, handle)
 			if err != nil {
-				c.AbortWithError(500, err)
+				c.AbortWithError(http.StatusInternalServerError, err)
 				return
 			}
 			payload := types.ActorFinger{
 				Subject: requestedResource,
-				Aliases: []string{requestedResource},
+				Aliases: []string{
+					fedpathbuilder.ActorEndpointURLBuilder(cnf, p.ProfileId).String(),
+					helper.UrlBuilder(cnf.ServerName, fmt.Sprintf("%s/%s", constants.UiActorPath, p.UserName)).String(),
+				},
 				Links: []types.ActorFingerLink{
 					types.ActorFingerLink{
 						Rel: constants.SelfRel,
-						Href: fedpathbuilder.ActorEndpointURLBuilder(cnf, p.ProfileId),
+						Href: fedpathbuilder.ActorEndpointURLBuilder(cnf, p.ProfileId).String(),
 						Type: constants.ActivityJsonType,
 					},
 					types.ActorFingerLink{
 						Rel: constants.ProfilePageRel,
-						Href: helper.UrlBuilder(cnf.ServerName, fmt.Sprintf("%s/%s", constants.UiActorPath, p.UserName)),
+						Href: helper.UrlBuilder(cnf.ServerName, fmt.Sprintf("%s/%s", constants.UiActorPath, p.UserName)).String(),
 						Type: constants.HtmlType,
 					},
 				},

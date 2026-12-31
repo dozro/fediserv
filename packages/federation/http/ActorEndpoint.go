@@ -17,7 +17,6 @@ import (
 	fedpathbuilder "git.gay/gofedi/fediserv/packages/federation/fed-path-builder"
 	"git.gay/gofedi/fediserv/packages/federation/types"
 	"git.gay/gofedi/fediserv/packages/federation/types/apcontext"
-	"git.gay/gofedi/fediserv/packages/helper"
 	"github.com/gin-gonic/gin"
 	"github.com/go-ap/jsonld"
 	"gorm.io/gorm"
@@ -28,9 +27,13 @@ func ActorEndpoint(cnf config.ServerConfig, db *gorm.DB, ctx *context.Context) f
 		actorId := c.Param("actorId")
 		p, err := profiles.GetProfileById(db, actorId)
 		if err != nil {
-			c.AbortWithError(500, err)
+			c.AbortWithError(http.StatusInternalServerError, err)
+			return
 		}
-		kp := p.KeyPairs[0]
+		if p == nil {
+			c.AbortWithError(http.StatusInternalServerError, fmt.Errorf("no profile data returned for %s", actorId))
+		}
+		kp := p.MainKeyPair
 		pk := types.PublicKey{
 			ID: jsonld.IRI(fmt.Sprintf("%s#main-key", fedpathbuilder.ActorEndpointURLBuilder(cnf, p.ProfileId))),
 			Owner: fedpathbuilder.ActorEndpointIRIBuilder(cnf, p.ProfileId),
@@ -41,7 +44,7 @@ func ActorEndpoint(cnf config.ServerConfig, db *gorm.DB, ctx *context.Context) f
 					apcontext.ContextElementActivitystreams,
 					apcontext.ContextElementSecurity,
 				},
-			ID: jsonld.IRI(helper.UrlBuilder(cnf.ServerName, fmt.Sprintf("%s/%s", constants.FedActorPath, p.ProfileId))),
+			ID: fedpathbuilder.ActorEndpointIRIBuilder(cnf, p.ProfileId),
 			Type: "Person",
 			PreferredUsername: p.UserName,
 			Name: p.DisplayName,

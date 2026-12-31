@@ -2,6 +2,7 @@ package client
 
 import (
 	"fmt"
+	"net/http"
 
 	"git.gay/gofedi/fediserv/packages/config"
 	"git.gay/gofedi/fediserv/packages/logger"
@@ -15,11 +16,12 @@ func StartClientServer(cnf config.ServerConfig, gcnf *config.Configuration, db *
 	if len(cnf.Listening) < 1 {
 		logrus.Fatalf("Missing listening config for %s", cnf.ServerName)
 	}
-	logger.InfoLog(logger.NoFedLog{Servername: cnf.ServerName, CurrentOp: "Starting Client Server"}, "Starting server %s, listening on %s:%d", cnf.ServerName, cnf.ClientConfig.Listening.InterfaceAddress, cnf.ClientConfig.Listening.Port)
+	logger.InfoLog(logger.NoFedLog{Servername: cnf.ServerName, CurrentOp: "Starting Client Server"}, "Starting client (API) server %s, listening on %s:%d", cnf.ServerName, cnf.ClientConfig.Listening.InterfaceAddress, cnf.ClientConfig.Listening.Port)
 	router := gin.Default()
 	router.Use(gin.Recovery())
 	router.Use(ApiKeyAuthChecker(&cnf.ClientConfig, cnf.ServerName))
 	ae := router.Group("/api/v1")
+	ae.GET("/ping", func(ctx *gin.Context) {ctx.JSON(http.StatusOK, gin.H{"message": "pong"})})
 	ae.POST("/profile", ProfileEndpoints.CreateProfile(cnf.ServerName, db))
 	ae.GET("/profile/@:username", ProfileEndpoints.GetProfileByUserName(cnf.ServerName, db))
 	err := router.Run(fmt.Sprintf("%s:%d", cnf.ClientConfig.Listening.InterfaceAddress, cnf.ClientConfig.Listening.Port))

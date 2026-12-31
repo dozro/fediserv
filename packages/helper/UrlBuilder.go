@@ -1,7 +1,13 @@
 package helper
 
-import "fmt"
+import (
+	"net/url"
+)
 
-func UrlBuilder(serverName, path string) string {
-	return fmt.Sprintf("https://%s/%s", serverName, path)
+func UrlBuilder(serverName, path string) *url.URL {
+	return &url.URL{
+		Scheme: "https",
+		Host: serverName,
+		Path: path,
+	}
 }
