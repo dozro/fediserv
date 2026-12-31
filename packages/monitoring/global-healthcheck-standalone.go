@@ -18,7 +18,7 @@ import (
 )
 
 func GlobalHealthcheckStandalone(cfg *config.Configuration) {
-	logrus.Debugf("Starting global healthcheck on port %v", cfg.MonitoringConfig.HealthCheckPort)
+	logrus.Debugf("Starting global healthcheck on port %d, and listening on %s", cfg.MonitoringConfig.ListeningConfig.Port, cfg.MonitoringConfig.ListeningConfig.InterfaceAddress)
 	r := gin.Default()
 
 	msDNSResolverTest := NewDNSCheck("mastodon.social", "federation-dns-mastodon-social")
@@ -30,7 +30,7 @@ func GlobalHealthcheckStandalone(cfg *config.Configuration) {
 	}
 
 	go func() {
-		err := r.Run(fmt.Sprintf("%s:%d", cfg.MonitoringConfig.HealthCheckInterfaceAddress, cfg.MonitoringConfig.HealthCheckPort))
+		err := r.Run(fmt.Sprintf("%s:%d", cfg.MonitoringConfig.ListeningConfig.InterfaceAddress, cfg.MonitoringConfig.ListeningConfig.Port))
 		if err != nil {
 			logrus.Fatal(err)
 		}

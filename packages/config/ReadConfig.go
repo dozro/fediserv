@@ -4,8 +4,7 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at http://mozilla.org/MPL/2.0/.
 
-//go:build !dev
-// +build !dev
+//go:build ignore
 
 package config
 
@@ -33,7 +32,6 @@ func ReadConfig() Configuration {
 	serverAddr := configHandler.GetStringOption(golang_simpleconfig.ConfigEntry{Key: "server_addr", Description: "Address of how other servers can reach this server", DefaultString: "odyssey.example.org"})
 	dbPath := configHandler.GetStringOption(golang_simpleconfig.ConfigEntry{Key: "db_path", Description: "Path to the database file", DefaultString: "/tmp/fediserv.db"})
 	fedRateLimit := configHandler.GetIntOption(golang_simpleconfig.ConfigEntry{Key: "fed_rate_limit", Description: "Fed rate limit", DefaultInt: 600})
-	testEndpointsEnable := configHandler.GetBooleanOption(golang_simpleconfig.ConfigEntry{Key: "enable_testing_endpoints", Description: "enable testing endpoints", DefaultBool: true})
 	logLevel := configHandler.GetIntOption(golang_simpleconfig.ConfigEntry{Key: "log_level", Description: "verbosity of the log (0: Panic, 1: Fatal, 2: Error, 3: Warn, 4: Info, 5: Debug)", DefaultInt: 5})
 	// monitoringEnabled := configHandler.GetBooleanOption(golang_simpleconfig.ConfigEntry{Key: "monitoring_enabled", Description: "enable monitoring endpoints", DefaultBool: true})
 	ginDebug := configHandler.GetBooleanOption(golang_simpleconfig.ConfigEntry{Key: "gin_debug", Description: "enable gin debug", DefaultBool: false})
@@ -50,13 +48,10 @@ func ReadConfig() Configuration {
 			PublicAddress:    *serverAddr,
 		}},
 		FederationRateLimit:    int64(*fedRateLimit),
-		EnableTestingEndpoints: *testEndpointsEnable,
 		MonitoringConfig: ServerMonitoringConfig{
 			// Enabled:                     *monitoringEnabled,
 			Enabled:                     true,
 			ServeAlong:                  false,
-			HealthCheckPort:             50096,
-			HealthCheckInterfaceAddress: "127.0.0.1",
 		},
 		WebConfig: WebConfig{
 			Enabled: true,
@@ -88,8 +83,6 @@ func ReadConfig() Configuration {
 		},
 		MonitoringConfig: GlobalMonitoringConfig{
 			Enabled:                     true,
-			HealthCheckPort:             50097,
-			HealthCheckInterfaceAddress: "127.0.0.1",
 		},
 	}
 }

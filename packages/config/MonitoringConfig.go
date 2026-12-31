@@ -1,5 +1,5 @@
 // Copyright 2026 Rye
-// 
+//
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at http://mozilla.org/MPL/2.0/.
@@ -8,13 +8,12 @@ package config
 
 type GlobalMonitoringConfig struct {
 	Enabled                     bool   `toml:"enabled" yaml:"enabled"`
-	HealthCheckPort             int    `toml:"health_check_port" yaml:"health_check_port"`
-	HealthCheckInterfaceAddress string `toml:"health_check_interface_address" yaml:"health_check_interface_address"`
+	ListeningConfig ListeningConfig `toml:"listen" yaml:"listen"`
+
 }
 type ServerMonitoringConfig struct {
 	Enabled                     bool   `toml:"enabled" yaml:"enabled"`
-	ServeAlong                  bool   `toml:"serve_along" yaml:"serve_along"`
-	ServeStandalone             bool   `toml:"serve_standalone" yaml:"serve_standalone"`
-	HealthCheckPort             int    `toml:"health_check_port" yaml:"health_check_port"`
-	HealthCheckInterfaceAddress string `toml:"health_check_interface_address" yaml:"health_check_interface_address"`
+	ServeAlong                  bool   `toml:"along" yaml:"along"`
+	ServeStandalone             bool   `toml:"standalone" yaml:"standalone"`
+	ListeningConfig ListeningConfig `toml:"listen" yaml:"listen"`
 }

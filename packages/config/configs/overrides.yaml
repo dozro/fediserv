@@ -1,0 +1,39 @@
+# Fediserv Configuration Overrides
+# You will need to adjust these values
+# for your Fediserv to run propperly
+# other values can be used to override defaults
+
+server:
+  - server_name: fediserv.example.org
+    db:
+      type: Sqlite
+      path: /tmp/fediserv.db
+      automatic_migrations: true
+    listen:
+      - interface_address: 0.0.0.0
+        enable_federation: true
+        port: 6176
+    client:
+      enabled: true
+      listen:
+        port: 50094
+        interface_address: 0.0.0.0
+    federation_rate_limit: 600
+    #    logger:
+    #    media:
+    web:
+      enabled: true
+      listen:
+        port: 50095
+        interface_address: 0.0.0.0
+    security:
+      api_key: change_me_this_is_important_4a1dd3
+    monitoring:
+      enabled: true
+      along: false
+      standalone: true
+      listen:
+        port: 50096
+        interface_address: "127.0.0.1"
+# set this to false in production environments
+enable_testing_endpoints: true

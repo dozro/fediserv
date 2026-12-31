@@ -12,7 +12,6 @@ type ServerConfig struct {
 	Listening              []ListeningConfig      `toml:"listen" yaml:"listening"`
 	ClientConfig           ClientConfig           `toml:"client" yaml:"client"`
 	FederationRateLimit    int64                  `toml:"federation_rate_limit" yaml:"federation_rate_limit,omitempty"`
-	EnableTestingEndpoints bool                   `toml:"enable_testing_endpoints" yaml:"enable_testing_endpoints"`
 	LoggerConfig           LoggerConfig           `toml:"logger" yaml:"logger,omitempty"`
 	MonitoringConfig       ServerMonitoringConfig `toml:"monitoring" yaml:"monitoring,omitempty"`
 	MediaRepoConfig        MediaRepoConfig        `toml:"media" yaml:"media,omitempty"`

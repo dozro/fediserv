@@ -1,0 +1,20 @@
+# Fediserv default configuration
+
+# configuration for the logger
+logger:
+  general:
+    level: 5
+  internal:
+    level: 5
+  federation:
+    level: 5
+  federation_client:
+    level: 5
+
+enable_testing_endpoints: true
+
+monitoring:
+  enabled: true
+  listen:
+    port: 50097
+    interface_address: "127.0.0.1"

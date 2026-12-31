@@ -11,4 +11,5 @@ type Configuration struct {
 	ServerConfig     []ServerConfig         `toml:"server" yaml:"server"`
 	LoggerConfig     LoggerConfig           `toml:"logger" yaml:"logger"`
 	MonitoringConfig GlobalMonitoringConfig `toml:"monitoring" yaml:"monitoring"`
+	EnableTestingEndpoints bool                   `toml:"enable_testing_endpoints" yaml:"enable_testing_endpoints"`
 }
