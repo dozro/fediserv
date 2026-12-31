@@ -13,7 +13,7 @@ type ProfileMetadata struct {
 	IsBot      bool       `json:"is_bot" yaml:"isBot" xml:"IsBot" bson:"is_bot" db:"is_bot"`
 	ApprovedBy *ProfileId `json:"approved_by,omitempty" yaml:"approvedBy" xml:"ApprovedBy" bson:"approved_by" db:"approved_by" gorm:"index"`
 	// CreatedAt is the time when the profile was created.
-	CreatedAt                 int64 `json:"created_at" yaml:"createdAt" xml:"CreatedAt" bson:"created_at" db:"created_at" gorm:"autoCreateTime"`
+	CreatedAt                 int64 `json:"created_at" yaml:"createdAt" xml:"CreatedAt" bson:"created_at" db:"created_at" gorm:"autoCreateTime;<-:false"`
 	ManuallyApprovesFollowers bool  `json:"manually_approves_followers" bson:"manually_approves_followers" db:"manually_approves_followers"`
 	// ModifiedAt is the time when the profile was last modified.
 	ModifiedAt   int64 `json:"modified_at" yaml:"modifiedAt" xml:"ModifiedAt" bson:"modified_at" db:"modified_at" gorm:"autoUpdateTime"`

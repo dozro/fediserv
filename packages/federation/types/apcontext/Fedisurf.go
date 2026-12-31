@@ -10,3 +10,6 @@ import "github.com/go-ap/jsonld"
 
 var ContextElementFedisurfNs = jsonld.ContextElement{Term: "fedisurf", IRI: jsonld.IRI("https://fedisurf.k4tz.de/ns#")}
 var ContextElementFsRobots = jsonld.ContextElement{Term: "robots", IRI: jsonld.IRI("fedisurf:RobotsPolicy")}
+var ContextElementFsColab = jsonld.ContextElement{Term: "colaborators", IRI: jsonld.IRI("fedisurf:Colaborators")}
+var ContextElementFsColabPolicy = jsonld.ContextElement{Term: "colaborationPolicy", IRI: jsonld.IRI("fedisurf:CollaborationPolicy")}
+var ContextElementFsColabAllowedWith = jsonld.ContextElement{Term: "colaborationAllowList", IRI: jsonld.IRI("fedisurf:CollaborationAllowList")}

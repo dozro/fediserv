@@ -32,7 +32,7 @@ func FederationServer(cnf *config.ServerConfig, gcnf *config.Configuration, db *
 	fedHttpEndpoints.WellKnownServer(router, cnf, db, &backgroundContext)
 	actG := router.Group(constants.FedActorPath)
 	actG.GET(":actorId", fedHttpEndpoints.ActorGetEndpoint(cnf, db, &backgroundContext))
-	actG.GET(":actorId/post/:postId", fedHttpEndpoints.PostGetEndpoint(cnf, db, &backgroundContext))
+	actG.GET(":actorId/!/:postId", fedHttpEndpoints.PostGetEndpoint(cnf, db, &backgroundContext))
 	err := router.Run(fmt.Sprintf("%s:%d", cnf.Listening[0].InterfaceAddress, cnf.Listening[0].Port))
 	if err != nil {
 		logrus.Fatal(err)

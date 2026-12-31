@@ -11,6 +11,7 @@ import (
 
 	"git.gay/gofedi/fediserv/packages/ns"
 	metaTypes "git.gay/gofedi/fediserv/packages/types/meta"
+	simplesTypes "git.gay/gofedi/fediserv/packages/types/simples"
 )
 
 type PostMetadata struct {
@@ -19,7 +20,8 @@ type PostMetadata struct {
 	PostedBy       Profile               `json:"-" xml:"-" gorm:"foreignKey:PostedById;references:ProfileId;constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
 	Attribution    metaTypes.Attribution `gorm:"embedded;embeddedPrefix:attribution_"`
 	FirstPublished time.Time             `json:"first_published" gorm:"index"`
-	PublishedHere  time.Time             `json:"published_here" gorm:"index,autoCreateTime"`
+	PublishedHere  time.Time             `json:"published_here" gorm:"index;autoCreateTime;<-:false"`
 	//Hashtags       []simplesTypes.Hashtag `json:"hash_tags"`
 	ns.RobotsPolicy
+	Colaborators []simplesTypes.IRI `gorm:"serializer:json"`
 }

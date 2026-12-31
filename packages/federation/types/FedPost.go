@@ -28,4 +28,5 @@ type FedPost struct {
 	AtomUri       jsonld.IRI     `jsonld:"atomUri"`
 	Content       string         `jsonld:"content"`
 	DiscussionUrl jsonld.IRI     `jsonld:"discussionUrl"`
+	Colaborators []jsonld.IRI `jsonld:"colaborators"`
 }

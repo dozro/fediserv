@@ -38,6 +38,7 @@ type Profile struct {
 	MainKeyPair  KeyPair             `json:"-" yaml:"-" bson:"main_key_pair" db:"main_key_pair" gorm:"foreignKey:UserId"`
 	// AdditionalRawJson custom per-post json (ONLY allow this for your TRUSTED accounts)
 	AdditionalRawJson datatypes.JSON `json:"additional_raw_json"`
+	CollaborationAllowList []simplesTypes.IRI `json:"collab_allow_list" gorm:"serializer:json"`
 }
 
 // SimpleProfileDataStub is what the client gives us in order to create a profile/user
