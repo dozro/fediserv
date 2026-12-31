@@ -1,4 +1,4 @@
-package ProfileEndpoints
+package ClientProfileEndpoints
 
 import (
 	"git.gay/gofedi/fediserv/packages/db/profiles"

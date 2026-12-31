@@ -6,7 +6,7 @@ import (
 
 	"git.gay/gofedi/fediserv/packages/config"
 	"git.gay/gofedi/fediserv/packages/logger"
-	"git.gay/gofedi/fediserv/packages/web/client/ProfileEndpoints"
+	ClientProfileEndpoints "git.gay/gofedi/fediserv/packages/web/client/ProfileEndpoints"
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 	"gorm.io/gorm"
@@ -22,8 +22,8 @@ func StartClientServer(cnf config.ServerConfig, gcnf *config.Configuration, db *
 	router.Use(ApiKeyAuthChecker(&cnf.ClientConfig, cnf.ServerName))
 	ae := router.Group("/api/v1")
 	ae.GET("/ping", func(ctx *gin.Context) {ctx.JSON(http.StatusOK, gin.H{"message": "pong"})})
-	ae.POST("/profile", ProfileEndpoints.CreateProfile(cnf.ServerName, db))
-	ae.GET("/profile/@:username", ProfileEndpoints.GetProfileByUserName(cnf.ServerName, db))
+	ae.POST("/profile", ClientProfileEndpoints.CreateProfile(cnf.ServerName, db))
+	ae.GET("/profile/@:username", ClientProfileEndpoints.GetProfileByUserName(cnf.ServerName, db))
 	err := router.Run(fmt.Sprintf("%s:%d", cnf.ClientConfig.Listening.InterfaceAddress, cnf.ClientConfig.Listening.Port))
 	if err != nil {
 		logrus.Fatal(err)

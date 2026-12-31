@@ -1,4 +1,4 @@
-package ProfileEndpoints
+package ClientProfileEndpoints
 
 import (
 	"net/http"
