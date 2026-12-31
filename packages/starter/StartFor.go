@@ -15,18 +15,18 @@ import (
 	"github.com/sirupsen/logrus"
 )
 
-func startFor(scfg config.ServerConfig, cfg config.Configuration) {
+func startFor(scfg *config.ServerConfig, cfg *config.Configuration) {
 	logrus.Infof("starting http routing server for %s in own routine", scfg.ServerName)
-	db, dbErr := db2.OpenDBFor(&scfg, &cfg)
+	db, dbErr := db2.OpenDBFor(scfg, cfg)
 	if dbErr != nil {
 		logrus.Fatalf("Failed to open database for %s: %v", scfg.ServerName, dbErr)
 	}
-	go federation.FederationServer(scfg, &cfg, db)
+	go federation.FederationServer(scfg, cfg, db)
 	if scfg.ClientConfig.Enabled {
 		logrus.Infof("starting client server for %s in own routine", scfg.ServerName)
-		go client.StartClientServer(scfg, &cfg, db)
+		go client.StartClientServer(scfg, cfg, db)
 	}
 	logrus.Infof("starting standalone monitoring server for %s in own routine", scfg.ServerName)
 	//go monitoring.ServerHealthcheckStandalone(&scfg)
-	go frontend.StartWeb(&scfg, db)
+	go frontend.StartWeb(scfg, db)
 }

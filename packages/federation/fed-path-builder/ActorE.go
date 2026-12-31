@@ -11,42 +11,42 @@ import (
 	"github.com/go-ap/jsonld"
 )
 
-func ActorEndpointURLBuilder(cnf config.ServerConfig, actorId types.ProfileId) *url.URL{
+func ActorEndpointURLBuilder(cnf *config.ServerConfig, actorId types.ProfileId) *url.URL{
 	return helper.UrlBuilder(cnf.ServerName, fmt.Sprintf("%s/%s", constants.FedActorPath, actorId))
 }
 
-func ActorEndpointIRIBuilder(cnf config.ServerConfig, actorId types.ProfileId) jsonld.IRI{
+func ActorEndpointIRIBuilder(cnf *config.ServerConfig, actorId types.ProfileId) jsonld.IRI{
 	return jsonld.IRI(ActorEndpointURLBuilder(cnf, actorId).String())
 }
 
-func ActorInboxURLBuilder(cnf config.ServerConfig, actorId types.ProfileId) *url.URL {
+func ActorInboxURLBuilder(cnf *config.ServerConfig, actorId types.ProfileId) *url.URL {
 	return helper.UrlBuilder(cnf.ServerName, fmt.Sprintf("%s/%s", constants.FedActorInboxPath, actorId))
 }
 
-func ActorInboxIRIBuilder(cnf config.ServerConfig, actorId types.ProfileId) jsonld.IRI {
+func ActorInboxIRIBuilder(cnf *config.ServerConfig, actorId types.ProfileId) jsonld.IRI {
 	return jsonld.IRI(ActorInboxURLBuilder(cnf, actorId).String())
 }
 
-func ActorOutboxURLBuilder(cnf config.ServerConfig, actorId types.ProfileId) *url.URL {
+func ActorOutboxURLBuilder(cnf *config.ServerConfig, actorId types.ProfileId) *url.URL {
 	return helper.UrlBuilder(cnf.ServerName, fmt.Sprintf("%s/%s", constants.FedActorOutboxPath, actorId))
 }
 
-func ActorOutboxIRIBuilder(cnf config.ServerConfig, actorId types.ProfileId) jsonld.IRI {
+func ActorOutboxIRIBuilder(cnf *config.ServerConfig, actorId types.ProfileId) jsonld.IRI {
 	return jsonld.IRI(ActorOutboxURLBuilder(cnf, actorId).String())
 }
 
-func ActorFollowersURLBuilder(cnf config.ServerConfig, actorId types.ProfileId) *url.URL {
+func ActorFollowersURLBuilder(cnf *config.ServerConfig, actorId types.ProfileId) *url.URL {
 	return helper.UrlBuilder(cnf.ServerName, fmt.Sprintf("%s/%s", constants.FedActorFollowersPath, actorId))
 }
 
-func ActorFollowersIRIBuilder(cnf config.ServerConfig, actorId types.ProfileId) jsonld.IRI {
+func ActorFollowersIRIBuilder(cnf *config.ServerConfig, actorId types.ProfileId) jsonld.IRI {
 	return jsonld.IRI(ActorFollowersURLBuilder(cnf, actorId).String())
 }
 
-func ActorFollowingURLBuilder(cnf config.ServerConfig, actorId types.ProfileId) *url.URL {
+func ActorFollowingURLBuilder(cnf *config.ServerConfig, actorId types.ProfileId) *url.URL {
 	return helper.UrlBuilder(cnf.ServerName, fmt.Sprintf("%s/%s", constants.FedActorFollowingPath, actorId))
 }
 
-func ActorFollowingIRIBuilder(cnf config.ServerConfig, actorId types.ProfileId) jsonld.IRI {
+func ActorFollowingIRIBuilder(cnf *config.ServerConfig, actorId types.ProfileId) jsonld.IRI {
 	return jsonld.IRI(ActorFollowingURLBuilder(cnf, actorId).String())
 }

@@ -19,7 +19,7 @@ import (
 	"gorm.io/gorm"
 )
 
-func FederationServer(cnf config.ServerConfig, gcnf *config.Configuration, db *gorm.DB) {
+func FederationServer(cnf *config.ServerConfig, gcnf *config.Configuration, db *gorm.DB) {
 	if len(cnf.Listening) < 1 {
 		logrus.Fatalf("Missing listening config for %s", cnf.ServerName)
 	}

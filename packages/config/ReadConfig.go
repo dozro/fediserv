@@ -17,6 +17,8 @@ import (
 
 var configHandler golang_simpleconfig.SimpleConfigHandler
 
+// ReadConfig will read your config
+// deprecated
 func ReadConfig() Configuration {
 	configHandler.InitV2(golang_simpleconfig.SimpleConfigHandlerCreationArgs{
 		UseEnvValues:  true,
@@ -73,6 +75,8 @@ func ReadConfig() Configuration {
 				Port:             50094,
 				InterfaceAddress: "0.0.0.0",
 			},
+		},
+		SecurityConfig: SecurityConfig{
 			ApiKey: "meow",
 		},
 	}

@@ -22,7 +22,7 @@ import (
 	"gorm.io/gorm"
 )
 
-func ActorEndpoint(cnf config.ServerConfig, db *gorm.DB, ctx *context.Context) func(c *gin.Context) {
+func ActorEndpoint(cnf *config.ServerConfig, db *gorm.DB, ctx *context.Context) func(c *gin.Context) {
 	return func(c *gin.Context){
 		actorId := c.Param("actorId")
 		p, err := ProfilesDb.GetProfileById(db, actorId)

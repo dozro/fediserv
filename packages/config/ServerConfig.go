@@ -16,6 +16,6 @@ type ServerConfig struct {
 	LoggerConfig           LoggerConfig           `toml:"logger" yaml:"logger,omitempty"`
 	MonitoringConfig       ServerMonitoringConfig `toml:"monitoring" yaml:"monitoring,omitempty"`
 	MediaRepoConfig        MediaRepoConfig        `toml:"media" yaml:"media,omitempty"`
-	WebConfig              WebConfig              `toml:"web_config" yaml:"web_config,omitempty"`
-	ApiKey                 string                 `toml:"api_key" yaml:"api_key,omitempty"`
+	WebConfig              WebConfig              `toml:"web" yaml:"web,omitempty"`
+	SecurityConfig         SecurityConfig         `toml:"security" yaml:"security"`
 }

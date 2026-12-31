@@ -14,7 +14,10 @@ import (
 
 func main() {
 
-	conf := config.ReadConfig()
+	conf, err := config.ReadViperConfig()
+	if err != nil {
+		logrus.Fatalf("failed to read config, will exit NOW. The error was %v", err)
+	}
 	logrus.Infof("starting odyssey. Version: %s", conf.Version)
 	go starter.Start(conf)
 	select {}

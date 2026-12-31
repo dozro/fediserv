@@ -14,7 +14,7 @@ import (
 	"gorm.io/gorm"
 )
 
-func WellKnownServer(ge *gin.Engine, cnf config.ServerConfig, db *gorm.DB, ctx *context.Context) {
+func WellKnownServer(ge *gin.Engine, cnf *config.ServerConfig, db *gorm.DB, ctx *context.Context) {
 	wks := ge.Group("/.well-known")
 	wks.GET("/webfinger", WebfingerServer(cnf, db))
 }

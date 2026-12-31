@@ -23,7 +23,7 @@ import (
 	"gorm.io/gorm"
 )
 
-func WebfingerServer(cnf config.ServerConfig, db *gorm.DB) func(c *gin.Context) {
+func WebfingerServer(cnf *config.ServerConfig, db *gorm.DB) func(c *gin.Context) {
 	return func(c *gin.Context) {
 		requestedResource, qS := c.GetQuery("resource")
 		if !qS {

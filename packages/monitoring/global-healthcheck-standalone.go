@@ -17,7 +17,7 @@ import (
 	hconfig "github.com/tavsec/gin-healthcheck/config"
 )
 
-func GlobalHealthcheckStandalone(cfg config.Configuration) {
+func GlobalHealthcheckStandalone(cfg *config.Configuration) {
 	logrus.Debugf("Starting global healthcheck on port %v", cfg.MonitoringConfig.HealthCheckPort)
 	r := gin.Default()
 

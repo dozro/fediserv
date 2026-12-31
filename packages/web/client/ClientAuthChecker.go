@@ -15,7 +15,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func ApiKeyAuthChecker(cc *config.ClientConfig, sn string) gin.HandlerFunc {
+func ApiKeyAuthChecker(scnf *config.ServerConfig, sn string) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		authHeader := strings.TrimSpace(c.GetHeader("Authorization"))
 		if authHeader == "" {
@@ -41,7 +41,7 @@ func ApiKeyAuthChecker(cc *config.ClientConfig, sn string) gin.HandlerFunc {
 			return
 		}
 
-		if token != cc.ApiKey {
+		if token != scnf.SecurityConfig.ApiKey {
 			logger.SecurityLog(logger.ClientLog{Servername: sn, CurrentOp: "Client API Key Auth", ClientIP: c.ClientIP()}, "Invalid API key used")
 			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
 				"error": "invalid API key. use the API key from your config file",

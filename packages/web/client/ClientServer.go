@@ -18,14 +18,14 @@ import (
 	"gorm.io/gorm"
 )
 
-func StartClientServer(cnf config.ServerConfig, gcnf *config.Configuration, db *gorm.DB) {
+func StartClientServer(cnf *config.ServerConfig, gcnf *config.Configuration, db *gorm.DB) {
 	if len(cnf.Listening) < 1 {
 		logrus.Fatalf("Missing listening config for %s", cnf.ServerName)
 	}
 	logger.InfoLog(logger.NoFedLog{Servername: cnf.ServerName, CurrentOp: "Starting Client Server"}, "Starting client (API) server %s, listening on %s:%d", cnf.ServerName, cnf.ClientConfig.Listening.InterfaceAddress, cnf.ClientConfig.Listening.Port)
 	router := gin.Default()
 	router.Use(gin.Recovery())
-	router.Use(ApiKeyAuthChecker(&cnf.ClientConfig, cnf.ServerName))
+	router.Use(ApiKeyAuthChecker(cnf, cnf.ServerName))
 	ae := router.Group("/api/v1")
 	ae.GET("/ping", func(ctx *gin.Context) {ctx.JSON(http.StatusOK, gin.H{"message": "pong"})})
 	ae.POST("/profile", ClientProfileEndpoints.CreateProfile(cnf.ServerName, db))

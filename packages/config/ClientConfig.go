@@ -9,5 +9,4 @@ package config
 type ClientConfig struct {
 	Enabled   bool            `toml:"enabled" yaml:"enabled"`
 	Listening ListeningConfig `toml:"listen" yaml:"listen"`
-	ApiKey    string          `toml:"api_key" yaml:"api_key,omitempty"`
 }

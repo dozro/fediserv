@@ -13,15 +13,15 @@ import (
 	"github.com/sirupsen/logrus"
 )
 
-func Start(cfg config.Configuration) {
+func Start(cfg *config.Configuration) {
 	logrus.Info("Starting server")
 	logrus.Infof("Version: %s", cfg.Version)
 	logrusLevelSetter(cfg.LoggerConfig.LogLevel)
 	StartDbClient(cfg)
-	go routing.SetupInternalRouters(&cfg)
+	go routing.SetupInternalRouters(cfg)
 	for _, serverConfig := range cfg.ServerConfig {
 		logrus.Infof("trying to start server for %s in own routine", serverConfig.ServerName)
-		go startFor(serverConfig, cfg)
+		go startFor(&serverConfig, cfg)
 		// go crypto.SetUp(serverConfig.ServerName)
 	}
 	if cfg.MonitoringConfig.Enabled {
@@ -35,7 +35,7 @@ func Start(cfg config.Configuration) {
 	//go scheduler.StartGlobalScheduler(&cfg)
 }
 
-func StartDbClient(cfg config.Configuration) {
+func StartDbClient(cfg *config.Configuration) {
 	logrus.Info("Starting database client")
 }
 
