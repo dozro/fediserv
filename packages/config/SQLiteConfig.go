@@ -7,8 +7,8 @@
 package config
 
 type SQLiteConfig struct {
-	Path                string `toml:"path" json:"path" yaml:"path" xml:"path"`
-	AutomaticMigrations bool   `toml:"automatic_migrations" json:"automatic_migrations" yaml:"automatic_migrations" xml:"automatic_migrations"`
+	Path                string `mapstructure:"path"`
+	AutomaticMigrations bool   `mapstructure:"automatic_migrations"`
 }
 
 func (s SQLiteConfig) GetType() string {

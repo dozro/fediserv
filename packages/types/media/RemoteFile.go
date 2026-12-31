@@ -6,6 +6,48 @@
 
 package mediaTypes
 
+import (
+	"encoding/json"
+
+	"git.gay/gofedi/fediserv/packages/helper"
+	metaTypes "git.gay/gofedi/fediserv/packages/types/meta"
+)
+
 type RemoteFile struct {
-	URL string `json:"url"`
+	URL           string    `json:"url"`
+	LocallyCopied bool      `json:"locally_copied"`
+	LocalFile     LocalFile `json:"local_file"`
+}
+
+type RemoteFileMediaRecordCreationP struct {
+	Url         string
+	Filename    string
+	AltText     string
+	ContentType string
+	SizeBytes   int64
+	Sha3sum     []byte
+	Attr        metaTypes.Attribution
+}
+
+func NewRemoteFileMediaRecord(p RemoteFileMediaRecordCreationP) (mr *MediaRecord, err error) {
+	rf := RemoteFile{
+		URL: p.Url,
+	}
+	if p.Filename == "" {
+		p.Filename = helper.RandomString(6)
+	}
+	rfS, err := json.Marshal(rf)
+	if err != nil {
+		return nil, err
+	}
+	mr = &MediaRecord{
+		Kind:        FileKindRemote,
+		Name:        p.Filename,
+		AltText:     p.AltText,
+		SizeBytes:   p.SizeBytes,
+		SHA3Sum384:  p.Sha3sum,
+		Attribution: p.Attr,
+		Location:    rfS,
+	}
+	return mr, nil
 }

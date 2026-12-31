@@ -7,14 +7,16 @@
 package config
 
 type ServerConfig struct {
-	ServerName          string                 `toml:"server_name" yaml:"server_name"`
-	DBConfig            DBConfig               `toml:"db" yaml:"db"`
-	Listening           []ListeningConfig      `toml:"listen" yaml:"listening"`
-	ClientConfig        ClientConfig           `toml:"client" yaml:"client"`
-	FederationRateLimit int64                  `toml:"federation_rate_limit" yaml:"federation_rate_limit,omitempty"`
-	LoggerConfig        LoggerConfig           `toml:"logger" yaml:"logger,omitempty"`
-	MonitoringConfig    ServerMonitoringConfig `toml:"monitoring" yaml:"monitoring,omitempty"`
-	MediaRepoConfig     MediaRepoConfig        `toml:"media" yaml:"media,omitempty"`
-	WebConfig           WebConfig              `toml:"web" yaml:"web,omitempty"`
-	SecurityConfig      SecurityConfig         `toml:"security" yaml:"security"`
+	ServerName          string                 `mapstructure:"server_name" yaml:"server_name"`
+	DBConfig            DBConfig               `mapstructure:"db" yaml:"db"`
+	Listening           []ListeningConfig      `mapstructure:"listen" yaml:"listening"`
+	ClientConfig        ClientConfig           `mapstructure:"client" yaml:"client"`
+	FederationRateLimit int64                  `mapstructure:"federation_rate_limit" yaml:"federation_rate_limit,omitempty"`
+	LoggerConfig        LoggerConfig           `mapstructure:"logger" yaml:"logger,omitempty"`
+	MonitoringConfig    ServerMonitoringConfig `mapstructure:"monitoring" yaml:"monitoring,omitempty"`
+	MediaRepoConfig     MediaRepoConfig        `mapstructure:"media" yaml:"media,omitempty"`
+	WebConfig           WebConfig              `mapstructure:"web" yaml:"web,omitempty"`
+	SecurityConfig      SecurityConfig         `mapstructure:"security" yaml:"security"`
+	// LimitConfig set limits to what is possible
+	LimitConfig LimitConfig `mapstructure:"limits" yaml:"limits"`
 }

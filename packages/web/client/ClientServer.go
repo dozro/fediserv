@@ -12,25 +12,28 @@ import (
 
 	"git.gay/gofedi/fediserv/packages/config"
 	"git.gay/gofedi/fediserv/packages/logger"
+	ClientMediaEndpoints "git.gay/gofedi/fediserv/packages/web/client/MediaEndpoints"
 	ClientProfileEndpoints "git.gay/gofedi/fediserv/packages/web/client/ProfileEndpoints"
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 	"gorm.io/gorm"
 )
 
-func StartClientServer(cnf *config.ServerConfig, gcnf *config.Configuration, db *gorm.DB) {
-	if len(cnf.Listening) < 1 {
-		logrus.Fatalf("Missing listening config for %s", cnf.ServerName)
+func StartClientServer(scnf *config.ServerConfig, cnf *config.Configuration, db *gorm.DB) {
+	if len(scnf.Listening) < 1 {
+		logrus.Fatalf("Missing listening config for %s", scnf.ServerName)
 	}
-	logger.InfoLog(logger.NoFedLog{Servername: cnf.ServerName, CurrentOp: "Starting Client Server"}, "Starting client (API) server %s, listening on %s:%d", cnf.ServerName, cnf.ClientConfig.Listening.InterfaceAddress, cnf.ClientConfig.Listening.Port)
+	logger.InfoLog(logger.NoFedLog{Servername: scnf.ServerName, CurrentOp: "Starting Client Server"}, "Starting client (API) server %s, listening on %s:%d", scnf.ServerName, scnf.ClientConfig.Listening.InterfaceAddress, scnf.ClientConfig.Listening.Port)
 	router := gin.Default()
 	router.Use(gin.Recovery())
-	router.Use(ApiKeyAuthChecker(cnf, cnf.ServerName))
+	router.Use(ApiKeyAuthChecker(scnf, scnf.ServerName))
 	ae := router.Group("/api/v1")
 	ae.GET("/ping", func(ctx *gin.Context) { ctx.JSON(http.StatusOK, gin.H{"message": "pong"}) })
-	ae.POST("/profile", ClientProfileEndpoints.CreateProfile(cnf.ServerName, db))
-	ae.GET("/profile/@:username", ClientProfileEndpoints.GetProfileByUserName(cnf.ServerName, db))
-	err := router.Run(fmt.Sprintf("%s:%d", cnf.ClientConfig.Listening.InterfaceAddress, cnf.ClientConfig.Listening.Port))
+	ae.POST("/profile", ClientProfileEndpoints.CreateProfile(scnf.ServerName, db))
+	ae.GET("/profile/@:username", ClientProfileEndpoints.GetProfileByUserName(scnf.ServerName, db))
+	mee := ae.Group("media")
+	mee.POST("addRemote", ClientMediaEndpoints.CreateRemoteMedia(cnf, scnf, db))
+	err := router.Run(fmt.Sprintf("%s:%d", scnf.ClientConfig.Listening.InterfaceAddress, scnf.ClientConfig.Listening.Port))
 	if err != nil {
 		logrus.Fatal(err)
 	}

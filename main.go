@@ -18,7 +18,10 @@ func main() {
 	if err != nil {
 		logrus.Fatalf("failed to read config, will exit NOW. The error was %v", err)
 	}
-	logrus.Infof("starting odyssey. Version: %s", conf.Version)
+	if conf.InternalConfigReadCheck != "583c7b" {
+		logrus.Panicf("the config could not be read correctly, check the config syntax and parameter names and if you set the control number correctly. If you see this as user, THIS IS A BUG and SHOULD NOT HAPPEN. You did NOTHING wrong. Please report the bug at your convenience.")
+	}
+	logrus.Infof("starting fediserv. Version: %s", conf.ProductConfig.SoftName)
 	go starter.Start(conf)
 	select {}
 }

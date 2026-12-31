@@ -23,8 +23,9 @@ type MediaRecord struct {
 	ContentLicense metaTypes.ContentLicense `gorm:"embedded;embeddedPrefix:content_license_"`
 	ContentType    string                   `gorm:"not null"`
 	SizeBytes      int64                    `gorm:"not null"`
-	SHA256         string                   `gorm:"index"`
+	SHA3Sum384     []byte                   `gorm:"index"`
 	Location       datatypes.JSON           `gorm:"type:jsonb;not null"`
 	CreatedAt      time.Time                `gorm:"autoCreateTime;not null;comment:The time the record was created"`
 	UpdatedAt      time.Time                `gorm:"autoUpdateTime;comment:The time the record was updated"`
+	IsUserMedia    bool
 }

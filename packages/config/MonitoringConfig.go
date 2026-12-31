@@ -7,12 +7,12 @@
 package config
 
 type GlobalMonitoringConfig struct {
-	Enabled         bool            `toml:"enabled" yaml:"enabled"`
-	ListeningConfig ListeningConfig `toml:"listen" yaml:"listen"`
+	Enabled         bool            `mapstructure:"enabled"`
+	ListeningConfig ListeningConfig `mapstructure:"listen"`
 }
 type ServerMonitoringConfig struct {
-	Enabled         bool            `toml:"enabled" yaml:"enabled"`
-	ServeAlong      bool            `toml:"along" yaml:"along"`
-	ServeStandalone bool            `toml:"standalone" yaml:"standalone"`
-	ListeningConfig ListeningConfig `toml:"listen" yaml:"listen"`
+	Enabled         bool            `mapstructure:"enabled"`
+	ServeAlong      bool            `mapstructure:"along"`
+	ServeStandalone bool            `mapstructure:"standalone"`
+	ListeningConfig ListeningConfig `mapstructure:"listen"`
 }

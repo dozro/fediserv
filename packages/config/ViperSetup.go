@@ -30,8 +30,6 @@ var internalConfig []byte
 
 func ReadViperConfig() (*Configuration, error) {
 	v := viper.New()
-
-	// Load embedded defaults
 	v.SetConfigType("yaml")
 
 	homeDir, err := os.UserHomeDir()
@@ -41,13 +39,16 @@ func ReadViperConfig() (*Configuration, error) {
 
 	userConfig := filepath.Join(homeDir, ".odyssey.yaml")
 
+	logrus.Info("loading user config")
 	if err := ensureDefaultOverrides(userConfig); err != nil {
 		return nil, err
 	}
 
+	logrus.Info("loading default config")
 	if err := v.ReadConfig(bytes.NewReader(defaultConfig)); err != nil {
 		return nil, err
 	}
+	logrus.Info("loading internal config")
 	if err := v.ReadConfig(bytes.NewReader(internalConfig)); err != nil {
 		return nil, err
 	}

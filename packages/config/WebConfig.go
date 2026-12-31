@@ -7,6 +7,6 @@
 package config
 
 type WebConfig struct {
-	Enabled bool            `toml:"enabled" yaml:"enabled"`
-	Listen  ListeningConfig `toml:"listen" yaml:"listen"`
+	Enabled bool            `mapstructure:"enabled"`
+	Listen  ListeningConfig `mapstructure:"listen"`
 }

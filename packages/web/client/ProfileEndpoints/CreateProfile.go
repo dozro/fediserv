@@ -22,27 +22,28 @@ type CreateProfileRequest struct {
 }
 
 func CreateProfile(sn string, db *gorm.DB) func(c *gin.Context) {
+	currentOp := "CreateProfile"
 	return func(c *gin.Context) {
 		var req CreateProfileRequest
 		if err := c.ShouldBindJSON(&req); err != nil {
-			logger.ErrorLog(logger.ClientLog{Servername: sn, CurrentOp: "CreateProfile", ClientIP: c.ClientIP()}, "Error binding JSON: %v", err)
+			logger.ErrorLog(logger.ClientLog{Servername: sn, CurrentOp: currentOp, ClientIP: c.ClientIP()}, "Error binding JSON: %v", err)
 			c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid request body"})
 			return
 		}
-		logger.InfoLog(logger.ClientLog{Servername: sn, CurrentOp: "CreateProfile"}, "Received request to create profile with username %s", req.ProfileData.UserName)
+		logger.InfoLog(logger.ClientLog{Servername: sn, CurrentOp: currentOp}, "Received request to create profile with username %s", req.ProfileData.UserName)
 		privK, pubK, kE := apcrypto.GenerateActorKeyPair(4096)
 		if kE != nil {
-			logger.ErrorLog(logger.ClientLog{Servername: sn, CurrentOp: "CreateProfile", ClientIP: c.ClientIP()}, "Error generating keypair: %v", kE)
+			logger.ErrorLog(logger.ClientLog{Servername: sn, CurrentOp: currentOp, ClientIP: c.ClientIP()}, "Error generating keypair: %v", kE)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error generating keypair"})
 		}
 		pd := req.ProfileData
 		cpd, dbErr := ProfilesDb.CreateNewProfile(db, types.NewProfileData(pd, privK, pubK, "RSA4096"))
 		if dbErr != nil {
-			logger.ErrorLog(logger.ClientLog{Servername: sn, CurrentOp: "CreateProfile", ClientIP: c.ClientIP()}, "Error creating profile: %v", dbErr)
+			logger.ErrorLog(logger.ClientLog{Servername: sn, CurrentOp: currentOp, ClientIP: c.ClientIP()}, "Error creating profile: %v", dbErr)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error creating profile"})
 			return
 		}
 		c.JSON(http.StatusCreated, gin.H{"message": "Profile created successfully"})
-		logger.InfoLog(logger.ClientLog{Servername: sn, CurrentOp: "CreateProfile", ClientIP: c.ClientIP()}, "Profile created successfully with ID %s and username %s", cpd.ProfileId, cpd.UserName)
+		logger.InfoLog(logger.ClientLog{Servername: sn, CurrentOp: currentOp, ClientIP: c.ClientIP()}, "Profile created successfully with ID %s and username %s", cpd.ProfileId, cpd.UserName)
 	}
 }

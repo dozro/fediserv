@@ -8,16 +8,21 @@ package db
 
 import (
 	"errors"
+	"fmt"
 
 	"git.gay/gofedi/fediserv/packages/config"
+	"git.gay/gofedi/fediserv/packages/logger"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 )
 
 func OpenDBFor(scfg *config.ServerConfig, cfg *config.Configuration) (db *gorm.DB, err error) {
 	dbCfg := scfg.DBConfig
+	curOp := fmt.Sprintf("db open for %s", scfg.ServerName)
+	logger.DebugLog(logger.NoFedLog{CurrentOp: curOp, Servername: scfg.ServerName}, "starting opening database")
 	switch dbCfg.GetType() {
 	case "sqlite":
+		logger.InfoLog(logger.NoFedLog{CurrentOp: curOp, Servername: scfg.ServerName}, "we are working with a SQLite database, so I will open that")
 		db, err = gorm.Open(sqlite.Open(dbCfg.GetDSN()), &gorm.Config{})
 		if err != nil {
 			return nil, err

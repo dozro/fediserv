@@ -7,6 +7,6 @@
 package config
 
 type ClientConfig struct {
-	Enabled   bool            `toml:"enabled" yaml:"enabled"`
-	Listening ListeningConfig `toml:"listen" yaml:"listen"`
+	Enabled   bool            `mapstructure:"enabled"`
+	Listening ListeningConfig `mapstructure:"listen"`
 }

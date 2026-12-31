@@ -8,6 +8,6 @@ package config
 
 type MediaRepoConfig struct {
 	// Type of media repository (e.g., "local", "s3", "gcs")
-	Type                  string `toml:"type" yaml:"type"`
-	MediaRepoConfigAccess `toml:"access" yaml:"access"`
+	Type                  string `mapstructure:"type"`
+	MediaRepoConfigAccess `mapstructure:"access"`
 }
