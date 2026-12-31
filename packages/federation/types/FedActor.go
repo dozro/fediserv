@@ -23,4 +23,6 @@ type FedActor struct {
 	Following jsonld.IRI `jsonld:"following,omitempty"`
 
 	PubKey  *PublicKey   `jsonld:"publicKey"`
+
+	ManuallyApprovesFollowers bool `jsonld:"manuallyApprovesFollowers"`
 }

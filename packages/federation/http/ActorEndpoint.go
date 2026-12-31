@@ -39,13 +39,28 @@ func ActorEndpoint(cnf config.ServerConfig, db *gorm.DB, ctx *context.Context) f
 			Owner: fedpathbuilder.ActorEndpointIRIBuilder(cnf, p.ProfileId),
 			PublicKeyPem: kp.PublicKey,
 		}
+		var pType string
+		if p.Metadata.IsBot {
+			pType = "Service"
+		} else {
+			pType = "Person"
+		}
 		payload := types.FedActor{
 			Context: jsonld.Context{
 					apcontext.ContextElementActivitystreams,
 					apcontext.ContextElementSecurity,
+					apcontext.ContextElementManuallyApprovesFollowers,
+					apcontext.ContextElementFedibirdNs,
+					apcontext.ContextElementQuoteUri,
+					apcontext.ContextElementQuoteUrl,
+					apcontext.ContextElementToot,
+					apcontext.ContextElementDiscoverable,
+					apcontext.ContextElementEmoji,
+					apcontext.ContextElementIndexable,
+					apcontext.ContextElementFeatured,
 				},
 			ID: fedpathbuilder.ActorEndpointIRIBuilder(cnf, p.ProfileId),
-			Type: "Person",
+			Type: pType,
 			PreferredUsername: p.UserName,
 			Name: p.DisplayName,
 			Summary: p.Bio.PlainText,
@@ -56,6 +71,8 @@ func ActorEndpoint(cnf config.ServerConfig, db *gorm.DB, ctx *context.Context) f
 			Following: fedpathbuilder.ActorFollowingIRIBuilder(cnf, p.ProfileId),
 
 			PubKey: &pk,
+
+			ManuallyApprovesFollowers: p.Metadata.ManuallyApprovesFollowers,
 		}
 		raw, err := jsonld.Marshal(payload)
 		if err != nil {
