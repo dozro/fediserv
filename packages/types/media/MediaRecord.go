@@ -9,18 +9,22 @@ package mediaTypes
 import (
 	"time"
 
+	metaTypes "git.gay/gofedi/fediserv/packages/types/meta"
 	simplesTypes "git.gay/gofedi/fediserv/packages/types/simples"
 	"gorm.io/datatypes"
 )
 
 type MediaRecord struct {
-	MediaID     simplesTypes.Id `gorm:"primaryKey" db:"media_id"`
-	Kind        FileKind        `gorm:"index;not null"`
-	Name        string          `gorm:"not null"`
-	ContentType string          `gorm:"not null"`
-	SizeBytes   int64           `gorm:"not null"`
-	SHA256      string          `gorm:"index"`
-	Location    datatypes.JSON  `gorm:"type:jsonb;not null"`
-	CreatedAt   time.Time       `gorm:"autoCreateTime;not null"`
-	UpdatedAt   time.Time       `gorm:"autoUpdateTime"`
+	MediaID        simplesTypes.Id `gorm:"primaryKey" db:"media_id"`
+	Kind           FileKind        `gorm:"index;not null"`
+	Name           string          `gorm:"not null"`
+	AltText        string
+	Attribution    metaTypes.Attribution    `gorm:"embedded;embeddedPrefix:attribution_"`
+	ContentLicense metaTypes.ContentLicense `gorm:"embedded;embeddedPrefix:content_license_"`
+	ContentType    string                   `gorm:"not null"`
+	SizeBytes      int64                    `gorm:"not null"`
+	SHA256         string                   `gorm:"index"`
+	Location       datatypes.JSON           `gorm:"type:jsonb;not null"`
+	CreatedAt      time.Time                `gorm:"autoCreateTime;not null;comment:The time the record was created"`
+	UpdatedAt      time.Time                `gorm:"autoUpdateTime;comment:The time the record was updated"`
 }

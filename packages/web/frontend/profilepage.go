@@ -58,7 +58,7 @@ func profilepage(e *gin.Engine, scfg *config.ServerConfig, db *gorm.DB) {
 
 		var avatarUrl string
 		if profileData.Avatar != nil {
-			avatarUrl = profileData.Avatar.File.FSMediaFile.GetStaticUrl()
+			// avatarUrl = profileData.Avatar
 		} else {
 			avatarUrl = ""
 		}
