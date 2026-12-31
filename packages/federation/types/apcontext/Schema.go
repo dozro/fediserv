@@ -9,3 +9,5 @@ package apcontext
 import "github.com/go-ap/jsonld"
 
 var ContextElementSchemaNs = jsonld.ContextElement{Term: "schema", IRI: jsonld.IRI("http://schema.org#")}
+var ContextElementPronouns = jsonld.ContextElement{Term: "pronouns", IRI: jsonld.IRI("schema:pronouns")}
+var ContextElementDiscussionUrl = jsonld.ContextElement{Term: "discussionUrl", IRI: jsonld.IRI("schema:discussionUrl")}

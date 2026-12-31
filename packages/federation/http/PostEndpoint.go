@@ -41,6 +41,7 @@ func PostGetEndpoint(cnf *config.ServerConfig, db *gorm.DB, ctx *context.Context
 				apcontext.ContextElementEmoji,
 				apcontext.ContextElementDirectMessage,
 				apcontext.ContextElementDiscoverable,
+				apcontext.ContextElementDiscussionUrl,
 			},
 		}
 		raw, err := jsonld.Marshal(payload)

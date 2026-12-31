@@ -20,4 +20,5 @@ type PostMetadata struct {
 	FirstPublished time.Time             `json:"first_published" gorm:"index"`
 	PublishedHere  time.Time             `json:"published_here" gorm:"index,autoCreateTime"`
 	//Hashtags       []simplesTypes.Hashtag `json:"hash_tags"`
+
 }

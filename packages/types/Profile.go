@@ -10,6 +10,7 @@ import (
 	"git.gay/gofedi/fediserv/packages/helper"
 	mediaTypes "git.gay/gofedi/fediserv/packages/types/media"
 	simplesTypes "git.gay/gofedi/fediserv/packages/types/simples"
+	"gorm.io/datatypes"
 )
 
 // Profile represents the profile information of a actor
@@ -35,6 +36,8 @@ type Profile struct {
 	MetaLinks    []ExternalMetaLink  `json:"meta_link" yaml:"MetaLink" xml:"MetaLink" bson:"meta_link" db:"meta_links" gorm:"foreignKey:Id"`
 	KeyPairs     []KeyPair           `json:"-" yaml:"-" bson:"key_pairs" db:"key_pairs" gorm:"foreignKey:UserId"`
 	MainKeyPair  KeyPair             `json:"-" yaml:"-" bson:"main_key_pair" db:"main_key_pair" gorm:"foreignKey:UserId"`
+	// AdditionalRawJson custom per-post json (ONLY allow this for your TRUSTED accounts)
+	AdditionalRawJson datatypes.JSON `json:"additional_raw_json"`
 }
 
 // SimpleProfileDataStub is what the client gives us in order to create a profile/user

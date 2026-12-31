@@ -13,18 +13,19 @@ import (
 )
 
 type FedPost struct {
-	ID           jsonld.IRI     `jsonld:"@id"`
-	Context      jsonld.Context `jsonld:"@context"`
-	Type         string         `jsonld:"type"`
-	Published    time.Time      `jsonld:"published"`
-	Summary      string         `jsonld:"summary"`
-	InReplyTo    jsonld.IRI     `jsonld:"inReplyTo"`
-	Url          jsonld.IRI     `jsonld:"url"`
-	AttributedTo jsonld.IRI     `jsonld:"attributedTo"`
-	To           []jsonld.IRI   `jsonld:"to"`
-	Cc           []jsonld.IRI   `jsonld:"cc"`
-	Sensitive    bool           `jsonld:"sensitive"`
-	PostContext  jsonld.IRI     `jsonld:"context"`
-	AtomUri      jsonld.IRI     `jsonld:"atomUri"`
-	Content      string         `jsonld:"content"`
+	ID            jsonld.IRI     `jsonld:"@id"`
+	Context       jsonld.Context `jsonld:"@context"`
+	Type          string         `jsonld:"type"`
+	Published     time.Time      `jsonld:"published"`
+	Summary       string         `jsonld:"summary"`
+	InReplyTo     jsonld.IRI     `jsonld:"inReplyTo"`
+	Url           jsonld.IRI     `jsonld:"url"`
+	AttributedTo  jsonld.IRI     `jsonld:"attributedTo"`
+	To            []jsonld.IRI   `jsonld:"to"`
+	Cc            []jsonld.IRI   `jsonld:"cc"`
+	Sensitive     bool           `jsonld:"sensitive"`
+	PostContext   jsonld.IRI     `jsonld:"context"`
+	AtomUri       jsonld.IRI     `jsonld:"atomUri"`
+	Content       string         `jsonld:"content"`
+	DiscussionUrl jsonld.IRI     `jsonld:"discussionUrl"`
 }
