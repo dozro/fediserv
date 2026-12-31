@@ -16,7 +16,7 @@ import (
 type RemoteFile struct {
 	URL           string    `json:"url"`
 	LocallyCopied bool      `json:"locally_copied"`
-	LocalFile     LocalFile `json:"local_file"`
+	LocalFile     LocalFile `json:"local_file" gorm:"embedded;embeddedPrefix:rm_local_"`
 }
 
 type RemoteFileMediaRecordCreationP struct {

@@ -13,7 +13,9 @@ type Configuration struct {
 	MonitoringConfig       GlobalMonitoringConfig `mapstructure:"monitoring"`
 	EnableTestingEndpoints bool                   `mapstructure:"enable_testing_endpoints"`
 	// LimitConfig set limits to what is possible (global)
-	LimitConfig LimitConfig `mapstructure:"limits"`
-	ProductConfig ProductConfig `mapstructure:"product"`
-	InternalConfigReadCheck string `mapstructure:"internal_config_read_check"`
+	LimitConfig             LimitConfig   `mapstructure:"limits"`
+	ProductConfig           ProductConfig `mapstructure:"product"`
+	InternalConfigReadCheck string        `mapstructure:"internal_config_read_check"`
+	// WatchForConfigChanges will reload the application on config change TO-DO
+	WatchForConfigChanges bool `mapstructure:"watch_for_config_changes"`
 }

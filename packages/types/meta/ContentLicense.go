@@ -8,6 +8,6 @@ package metaTypes
 
 type ContentLicense struct {
 	CreativeCommonsLicense CCLicense
-	CopyrightYear          int `gorm:"check:copyright_year > 0 && copyright_year < 2050"`
+	CopyrightYear          int
 	CopyrightNotice        string
 }

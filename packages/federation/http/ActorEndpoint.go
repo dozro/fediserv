@@ -4,7 +4,7 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at http://mozilla.org/MPL/2.0/.
 
-package http
+package fedHttpEndpoints
 
 import (
 	"context"
@@ -22,7 +22,7 @@ import (
 	"gorm.io/gorm"
 )
 
-func ActorEndpoint(cnf *config.ServerConfig, db *gorm.DB, ctx *context.Context) func(c *gin.Context) {
+func ActorGetEndpoint(cnf *config.ServerConfig, db *gorm.DB, ctx *context.Context) func(c *gin.Context) {
 	return func(c *gin.Context) {
 		actorId := c.Param("actorId")
 		p, err := ProfilesDb.GetProfileById(db, actorId)

@@ -8,3 +8,4 @@ product:
   code_name: furrious fedilino
 
 internal_config_read_check: 583c7b
+watch_for_config_changes: false

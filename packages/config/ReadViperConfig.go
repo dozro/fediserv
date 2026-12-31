@@ -37,7 +37,7 @@ func ReadViperConfig() (*Configuration, error) {
 		return nil, err
 	}
 
-	userConfig := filepath.Join(homeDir, ".odyssey.yaml")
+	userConfig := filepath.Join(homeDir, ".fediserv.yaml")
 
 	logrus.Info("loading user config")
 	if err := ensureDefaultOverrides(userConfig); err != nil {
@@ -75,6 +75,10 @@ func ReadViperConfig() (*Configuration, error) {
 	}
 
 	cfg.Version = helper.VersionString()
+
+	// TO-DO: watch config and reload on changes, see https://github.com/spf13/viper#watching-and-re-reading-config-files
+
+	logrus.Debugf("effective read configuration: %v", v.AllSettings())
 
 	return &cfg, nil
 }

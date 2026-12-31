@@ -7,7 +7,6 @@
 package db
 
 import (
-	"errors"
 	"fmt"
 
 	"git.gay/gofedi/fediserv/packages/config"
@@ -20,14 +19,14 @@ func OpenDBFor(scfg *config.ServerConfig, cfg *config.Configuration) (db *gorm.D
 	dbCfg := scfg.DBConfig
 	curOp := fmt.Sprintf("db open for %s", scfg.ServerName)
 	logger.DebugLog(logger.NoFedLog{CurrentOp: curOp, Servername: scfg.ServerName}, "starting opening database")
-	switch dbCfg.GetType() {
-	case "sqlite":
+	switch dbCfg.Type {
+	case config.DBSQLite:
 		logger.InfoLog(logger.NoFedLog{CurrentOp: curOp, Servername: scfg.ServerName}, "we are working with a SQLite database, so I will open that")
-		db, err = gorm.Open(sqlite.Open(dbCfg.GetDSN()), &gorm.Config{})
+		db, err = gorm.Open(sqlite.Open(dbCfg.SqliteConfig.Path), &gorm.Config{})
 		if err != nil {
 			return nil, err
 		}
-		if dbCfg.ShouldAutomaticallyMigrate() {
+		if dbCfg.AutomaticMigrations {
 			err := autoMigrate(db, scfg.ServerName)
 			if err != nil {
 				return nil, err
@@ -35,5 +34,5 @@ func OpenDBFor(scfg *config.ServerConfig, cfg *config.Configuration) (db *gorm.D
 		}
 		return db, err
 	}
-	return nil, errors.New("unknown db type")
+	return nil, fmt.Errorf("unknown db type: %s", dbCfg.Type)
 }

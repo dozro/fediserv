@@ -21,10 +21,8 @@ func Start(cfg *config.Configuration) {
 	}
 	logrus.Infof("Version: %s", cfg.Version)
 	logrus.Infof("Say hi to %s", cfg.ProductConfig.CodeName)
-	logrusLevelSetter(cfg.LoggerConfig.LogLevel)
-	if helper.IsDevBuild {
-		logrusLevelSetter(5)
-		logrus.Warn("You are running a dev build. Will now overwrite the set log level and set it to debug")
+	if !helper.IsDevBuild {
+		logrusLevelSetter(cfg.LoggerConfig.LogLevel)
 	}
 	StartDbClient(cfg)
 	go routing.SetupInternalRouters(cfg)
