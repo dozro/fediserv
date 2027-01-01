@@ -27,6 +27,7 @@ type FedPost struct {
 	PostContext   jsonld.IRI     `jsonld:"context"`
 	AtomUri       jsonld.IRI     `jsonld:"atomUri"`
 	Content       string         `jsonld:"content"`
+	ContentHmac   []byte         `jsonld:"postContentHmac"`
 	DiscussionUrl jsonld.IRI     `jsonld:"discussionUrl"`
 	Colaborators  []jsonld.IRI   `jsonld:"colaborators"`
 }

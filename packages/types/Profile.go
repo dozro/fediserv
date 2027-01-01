@@ -18,12 +18,12 @@ import (
 
 // Profile represents the profile information of a actor
 type Profile struct {
-	ProfileId ProfileId `json:"profile_id" yaml:"profileId" xml:"ProfileId" bson:"profile_id" db:"profile_id" gorm:"primaryKey"`
+	ProfileId ProfileId `json:"profile_id" yaml:"profileId" xml:"ProfileId" bson:"profile_id" db:"profile_id" gorm:"primaryKey;<-:create"`
 	// DisplayName defines how the Actor is displayed
 	DisplayName string `json:"display_name" yaml:"displayName" xml:"DisplayName" bson:"display_name" db:"display_name"`
 	// UserName is the handle
-	UserName               string `json:"user_name" yaml:"userName" xml:"UserName" bson:"user_name" db:"user_name" gorm:"uniqueIndex"`
-	IdentityIntegrityCheck []byte
+	UserName               string `json:"user_name" yaml:"userName" xml:"UserName" bson:"user_name" db:"user_name" gorm:"uniqueIndex;<-:create"`
+	IdentityIntegrityCheck []byte `gorm:"<-:create"`
 	// Bio is a string that represents the user's bio. It may be empty if the user has not set a bio.
 	Bio Text `json:"bio" yaml:"bio" xml:"Bio" bson:"bio" gorm:"embedded;embeddedPrefix:bio_text_"`
 	// Avatar is a MediaFile that represents the user's profile picture.

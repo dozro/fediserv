@@ -45,6 +45,7 @@ func PostGetEndpoint(cnf *config.ServerConfig, db *gorm.DB, ctx *context.Context
 				apcontext.ContextElementDiscoverable,
 				apcontext.ContextElementDiscussionUrl,
 				apcontext.ContextElementFsRobots,
+				apcontext.ContextElementFsPostContentServerHMAC,
 			},
 			ID:        fedpathbuilder.PostIRIBuilder(cnf, actId, p.PostId),
 			Summary:   p.Title,

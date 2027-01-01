@@ -9,7 +9,7 @@ package clientTypes
 import "git.gay/gofedi/fediserv/packages/types"
 
 type CreateProfileResponse struct {
-	Message   string          `json:"message"`
-	ProfileId types.ProfileId `json:"profile_id"`
-	ProfileIdentityHMAC []byte `json:"profile_hmac"`
+	Message             string          `json:"message"`
+	ProfileId           types.ProfileId `json:"profile_id"`
+	ProfileIdentityHMAC []byte          `json:"profile_hmac"`
 }
