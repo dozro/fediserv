@@ -60,6 +60,14 @@ func (lfs *LocalFileStorage) GetStaticUrlFor(fileId simplesTypes.FileId, proxied
 	return fmt.Sprintf("%s/%s", lfs.ProxyEndpointServerPrefix, fileId)
 }
 
+func (lfs *LocalFileStorage) GetFile(fileId simplesTypes.FileId) (fileBytes []byte, err error) {
+	fileBytes, err = os.ReadFile(lfs.pathOfFile(fileId))
+	if err != nil {
+		return nil, err
+	}
+	return fileBytes, nil
+}
+
 func NewLocalFileStorage(bp string, proxyEndpointServerPrefix string) *LocalFileStorage {
 	if proxyEndpointServerPrefix == "" {
 		proxyEndpointServerPrefix = "api/v1/media/proxy"

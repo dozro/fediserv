@@ -21,11 +21,11 @@ func autoMigrate(db *gorm.DB, sn string) error {
 	if err != nil {
 		return err
 	}
-	logger.DebugLog(logger.NoFedLog{Servername: sn, CurrentOp: currentOp}, "Auto-migrating key pair database schema")
-	err = db.AutoMigrate(&types.KeyPair{})
-	if err != nil {
-		return err
-	}
+	// logger.DebugLog(logger.NoFedLog{Servername: sn, CurrentOp: currentOp}, "Auto-migrating key pair database schema")
+	// err = db.AutoMigrate(&types.KeyPair{})
+	// if err != nil {
+	//	return err
+	// }
 	logger.DebugLog(logger.NoFedLog{Servername: sn, CurrentOp: currentOp}, "Auto-migrating meta link database schema")
 	err = db.AutoMigrate(&types.ExternalMetaLink{})
 	if err != nil {

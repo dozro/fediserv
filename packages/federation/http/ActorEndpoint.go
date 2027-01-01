@@ -33,7 +33,7 @@ func ActorGetEndpoint(cnf *config.ServerConfig, db *gorm.DB, ctx *context.Contex
 		if p == nil {
 			c.AbortWithError(http.StatusInternalServerError, fmt.Errorf("no profile data returned for %s", actorId))
 		}
-		kp := p.MainKeyPair
+		kp := p.Metadata.MainKeyPair
 		pk := types.PublicKey{
 			ID:           jsonld.IRI(fmt.Sprintf("%s#main-key", fedpathbuilder.ActorEndpointURLBuilder(cnf, p.ProfileId))),
 			Owner:        fedpathbuilder.ActorEndpointIRIBuilder(cnf, p.ProfileId),

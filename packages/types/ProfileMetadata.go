@@ -21,4 +21,6 @@ type ProfileMetadata struct {
 	Discoverable bool
 	Indexable    bool
 	ns.RobotsPolicy
+	MainKeyPair KeyPair   `json:"-" yaml:"-" bson:"main_key_pair" db:"main_key_pair" gorm:"embedded;embeddedPrefix:main_key_"`
+	KeyPairs    []KeyPair `json:"-" yaml:"-" bson:"key_pairs" db:"key_pairs" gorm:"serializer:gob"`
 }

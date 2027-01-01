@@ -37,9 +37,7 @@ type Profile struct {
 	IsRemote     bool                `json:"is_remote" yaml:"isRemote" xml:"IsRemote" bson:"is_remote" db:"is_remote"`
 	Verification ProfileVerification `json:"verification" yaml:"verification" xml:"Verification" bson:"verification" db:"verification" gorm:"embedded;embeddedPrefix:verification_"`
 	Metadata     ProfileMetadata     `json:"metadata" yaml:"metadata" xml:"Metadata" bson:"metadata" db:"metadata" gorm:"embedded;embeddedPrefix:meta_"`
-	MetaLinks    []ExternalMetaLink  `json:"meta_link" yaml:"MetaLink" xml:"MetaLink" bson:"meta_link" db:"meta_links" gorm:"foreignKey:Id"`
-	KeyPairs     []KeyPair           `json:"-" yaml:"-" bson:"key_pairs" db:"key_pairs" gorm:"foreignKey:UserId"`
-	MainKeyPair  KeyPair             `json:"-" yaml:"-" bson:"main_key_pair" db:"main_key_pair" gorm:"foreignKey:UserId"`
+	MetaLinks    []ExternalMetaLink  `json:"meta_link" yaml:"MetaLink" xml:"MetaLink" bson:"meta_link" db:"meta_links" gorm:"serializer:gob"`
 	// AdditionalRawJson custom per-post json (ONLY allow this for your TRUSTED accounts)
 	AdditionalRawJson      datatypes.JSON     `json:"additional_raw_json"`
 	CollaborationAllowList []simplesTypes.IRI `json:"collab_allow_list" gorm:"serializer:json"`
@@ -96,16 +94,16 @@ func NewProfileData(spds SimpleProfileDataStub, privateKey, publicKey, keyType, 
 		Bio: Text{
 			PlainText: helper.ConditionSelect(spds.Bio != nil, *spds.Bio, ""),
 		},
-		Avatar:      nil,
-		AvatarId:    simplesTypes.Id(""),
-		Pronouns:    "",
-		KeyPairs:    []KeyPair{kP},
-		MainKeyPair: kP,
-		IsRemote:    false,
+		Avatar:   nil,
+		AvatarId: simplesTypes.Id(""),
+		Pronouns: "",
+		IsRemote: false,
 		Metadata: ProfileMetadata{
 			Indexable:     userIsIndexable,
 			Discoverable:  userIsDiscoverable,
 			CreatedFromIP: clientIp,
+			KeyPairs:      []KeyPair{kP},
+			MainKeyPair:   kP,
 		},
 	}
 	p.IdentityIntegrityCheck, _ = p.CalculateProfileIdentityIntegrity([]byte(key))
