@@ -86,7 +86,7 @@ func ActorGetEndpoint(cnf *config.ServerConfig, db *gorm.DB, ctx *context.Contex
 			Type:              pType,
 			PreferredUsername: p.UserName,
 			Name:              p.DisplayName,
-			IdentityHmac:      string(p.IdentityIntegrityCheck),
+			IdentityHmac:      p.IdentityIntegrityCheck,
 			Summary:           p.Bio.PlainText,
 
 			Inbox:     fedpathbuilder.ActorInboxIRIBuilder(cnf, p.ProfileId),

@@ -6,5 +6,8 @@
 
 package mediaTypes
 
+import "gorm.io/gorm"
+
 type LocalFile struct {
+	gorm.Model
 }

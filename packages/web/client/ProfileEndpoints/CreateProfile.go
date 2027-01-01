@@ -45,6 +45,7 @@ func CreateProfile(sn string, db *gorm.DB, scnf *config.ServerConfig) func(c *gi
 		resp := clientTypes.CreateProfileResponse{
 			Message:   "Profile created successfully",
 			ProfileId: cpd.ProfileId,
+			ProfileIdentityHMAC: cpd.IdentityIntegrityCheck,
 		}
 		c.JSON(http.StatusCreated, resp)
 		logger.InfoLog(logger.ClientLog{Servername: sn, CurrentOp: currentOp, ClientIP: c.ClientIP()}, "Profile created successfully with ID %s and username %s", cpd.ProfileId, cpd.UserName)
