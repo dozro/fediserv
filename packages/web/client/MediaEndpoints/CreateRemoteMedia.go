@@ -34,6 +34,7 @@ func CreateRemoteMedia(cnf *config.Configuration, scnf *config.ServerConfig, db 
 			return
 		}
 		ctx := context.TODO()
+		cIp := c.ClientIP()
 		size, sha3sum, _, err := fileStorageTools.DownloadBounded(ctx, http.DefaultClient, req.RemoteUrl, "", int64(maxMediaSize), false)
 		if err != nil {
 			logger.ErrorLog(logger.ClientLog{Servername: sn, CurrentOp: currentOp, ClientIP: c.ClientIP()}, "Size check of %s failed with error: %v", req.RemoteUrl, err)
@@ -47,6 +48,7 @@ func CreateRemoteMedia(cnf *config.Configuration, scnf *config.ServerConfig, db 
 			SizeBytes:   size,
 			ContentType: "TO-DO",
 			Sha3sum:     sha3sum,
+			ClientIp:    cIp,
 		})
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)

@@ -67,7 +67,7 @@ type SimpleProfileDataStub struct {
 	MetaLinks    []ExternalMetaLink `json:"meta_links"`
 }
 
-func NewProfileData(spds SimpleProfileDataStub, privateKey, publicKey, keyType string, key string) Profile {
+func NewProfileData(spds SimpleProfileDataStub, privateKey, publicKey, keyType, key, clientIp string) Profile {
 	pId := ProfileId(simplesTypes.NewUUIDId())
 	kP := KeyPair{
 		Id:         simplesTypes.NewUUIDId(),
@@ -103,8 +103,9 @@ func NewProfileData(spds SimpleProfileDataStub, privateKey, publicKey, keyType s
 		MainKeyPair: kP,
 		IsRemote:    false,
 		Metadata: ProfileMetadata{
-			Indexable:    userIsIndexable,
-			Discoverable: userIsDiscoverable,
+			Indexable:     userIsIndexable,
+			Discoverable:  userIsDiscoverable,
+			CreatedFromIP: clientIp,
 		},
 	}
 	p.IdentityIntegrityCheck, _ = p.CalculateProfileIdentityIntegrity([]byte(key))

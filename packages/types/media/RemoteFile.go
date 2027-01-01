@@ -27,6 +27,7 @@ type RemoteFileMediaRecordCreationP struct {
 	SizeBytes   int64
 	Sha3sum     []byte
 	Attr        metaTypes.Attribution
+	ClientIp    string
 }
 
 func NewRemoteFileMediaRecord(p RemoteFileMediaRecordCreationP) (mr *MediaRecord, err error) {
@@ -41,13 +42,14 @@ func NewRemoteFileMediaRecord(p RemoteFileMediaRecordCreationP) (mr *MediaRecord
 		return nil, err
 	}
 	mr = &MediaRecord{
-		Kind:        FileKindRemote,
-		Name:        p.Filename,
-		AltText:     p.AltText,
-		SizeBytes:   p.SizeBytes,
-		SHA3Sum384:  p.Sha3sum,
-		Attribution: p.Attr,
-		Location:    rfS,
+		Kind:          FileKindRemote,
+		Name:          p.Filename,
+		AltText:       p.AltText,
+		SizeBytes:     p.SizeBytes,
+		SHA3Sum384:    p.Sha3sum,
+		Attribution:   p.Attr,
+		Location:      rfS,
+		CreatedFromIP: p.ClientIp,
 	}
 	return mr, nil
 }

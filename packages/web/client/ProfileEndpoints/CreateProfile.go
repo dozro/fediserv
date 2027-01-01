@@ -36,7 +36,7 @@ func CreateProfile(sn string, db *gorm.DB, scnf *config.ServerConfig) func(c *gi
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error generating keypair"})
 		}
 		pd := req.ProfileData
-		cpd, dbErr := ProfilesDb.CreateNewProfile(db, types.NewProfileData(pd, privK, pubK, "RSA4096", key))
+		cpd, dbErr := ProfilesDb.CreateNewProfile(db, types.NewProfileData(pd, privK, pubK, "RSA4096", key, c.ClientIP()))
 		if dbErr != nil {
 			logger.ErrorLog(logger.ClientLog{Servername: sn, CurrentOp: currentOp, ClientIP: c.ClientIP()}, "Error creating profile: %v", dbErr)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error creating profile"})
