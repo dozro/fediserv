@@ -7,8 +7,10 @@
 package types
 
 import (
+	"encoding/json"
 	"time"
 
+	"git.gay/gofedi/fediserv/packages/apcrypto"
 	"git.gay/gofedi/fediserv/packages/ns"
 	metaTypes "git.gay/gofedi/fediserv/packages/types/meta"
 	simplesTypes "git.gay/gofedi/fediserv/packages/types/simples"
@@ -23,5 +25,17 @@ type PostMetadata struct {
 	PublishedHere  time.Time             `json:"published_here" gorm:"index;autoCreateTime;<-:false"`
 	//Hashtags       []simplesTypes.Hashtag `json:"hash_tags"`
 	ns.RobotsPolicy
-	Colaborators []simplesTypes.IRI `gorm:"serializer:json"`
+	Colaborators  []simplesTypes.IRI `gorm:"serializer:json"`
+	IntegrityHmac []byte
+}
+
+func (pm *PostMetadata) CalculatePostMetadataIntegrityHmac(key []byte) ([]byte, error) {
+	pl := PostMetadata{
+		PostId: pm.PostId,
+	}
+	plJsonB, err := json.Marshal(pl)
+	if err != nil {
+		return nil, err
+	}
+	return apcrypto.SignHmacMsg(key, plJsonB), nil
 }

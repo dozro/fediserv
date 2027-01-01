@@ -25,7 +25,7 @@ func PostGetEndpoint(cnf *config.ServerConfig, db *gorm.DB, ctx *context.Context
 	return func(c *gin.Context) {
 		postId := c.Param("postId")
 		p, err := PostsDb.GetPostById(db, postId)
-		actId := p.Metadata.PostedById;
+		actId := p.Metadata.PostedById
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
 			return
@@ -46,10 +46,9 @@ func PostGetEndpoint(cnf *config.ServerConfig, db *gorm.DB, ctx *context.Context
 				apcontext.ContextElementDiscussionUrl,
 				apcontext.ContextElementFsRobots,
 			},
-			ID: fedpathbuilder.PostIRIBuilder(cnf, actId, p.PostId),
-			Summary: p.Title,
+			ID:        fedpathbuilder.PostIRIBuilder(cnf, actId, p.PostId),
+			Summary:   p.Title,
 			Published: p.Metadata.FirstPublished,
-
 		}
 		raw, err := jsonld.Marshal(payload)
 		if err != nil {

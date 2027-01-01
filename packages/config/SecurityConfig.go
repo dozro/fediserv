@@ -7,5 +7,6 @@
 package config
 
 type SecurityConfig struct {
-	ApiKey string `mapstructure:"api_key,omitempty"`
+	ApiKey  string `mapstructure:"api_key,omitempty"`
+	HmacKey string `mapstructure:"hmac_key,omitempty"`
 }

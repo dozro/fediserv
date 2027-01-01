@@ -10,6 +10,7 @@ import (
 	"net/http"
 
 	"git.gay/gofedi/fediserv/packages/apcrypto"
+	"git.gay/gofedi/fediserv/packages/config"
 	ProfilesDb "git.gay/gofedi/fediserv/packages/db/profiles"
 	"git.gay/gofedi/fediserv/packages/logger"
 	"git.gay/gofedi/fediserv/packages/types"
@@ -21,8 +22,9 @@ type CreateProfileRequest struct {
 	ProfileData types.SimpleProfileDataStub `json:"profile_data" yaml:"profile_data" xml:"ProfileData"`
 }
 
-func CreateProfile(sn string, db *gorm.DB) func(c *gin.Context) {
+func CreateProfile(sn string, db *gorm.DB, scnf *config.ServerConfig) func(c *gin.Context) {
 	currentOp := "CreateProfile"
+	key := scnf.SecurityConfig.HmacKey
 	return func(c *gin.Context) {
 		var req CreateProfileRequest
 		if err := c.ShouldBindJSON(&req); err != nil {
@@ -37,7 +39,7 @@ func CreateProfile(sn string, db *gorm.DB) func(c *gin.Context) {
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error generating keypair"})
 		}
 		pd := req.ProfileData
-		cpd, dbErr := ProfilesDb.CreateNewProfile(db, types.NewProfileData(pd, privK, pubK, "RSA4096"))
+		cpd, dbErr := ProfilesDb.CreateNewProfile(db, types.NewProfileData(pd, privK, pubK, "RSA4096", key))
 		if dbErr != nil {
 			logger.ErrorLog(logger.ClientLog{Servername: sn, CurrentOp: currentOp, ClientIP: c.ClientIP()}, "Error creating profile: %v", dbErr)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error creating profile"})

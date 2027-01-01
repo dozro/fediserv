@@ -29,7 +29,7 @@ func StartClientServer(scnf *config.ServerConfig, cnf *config.Configuration, db 
 	router.Use(ApiKeyAuthChecker(scnf, scnf.ServerName))
 	ae := router.Group("/api/v1")
 	ae.GET("/ping", func(ctx *gin.Context) { ctx.JSON(http.StatusOK, gin.H{"message": "pong"}) })
-	ae.POST("/profile", ClientProfileEndpoints.CreateProfile(scnf.ServerName, db))
+	ae.POST("/profile", ClientProfileEndpoints.CreateProfile(scnf.ServerName, db, scnf))
 	ae.GET("/profile/@:username", ClientProfileEndpoints.GetProfileByUserName(scnf.ServerName, db))
 	mee := ae.Group("media")
 	mee.POST("addRemote", ClientMediaEndpoints.CreateRemoteMedia(cnf, scnf, db))

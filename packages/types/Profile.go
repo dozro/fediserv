@@ -7,6 +7,9 @@
 package types
 
 import (
+	"encoding/json"
+
+	"git.gay/gofedi/fediserv/packages/apcrypto"
 	"git.gay/gofedi/fediserv/packages/helper"
 	mediaTypes "git.gay/gofedi/fediserv/packages/types/media"
 	simplesTypes "git.gay/gofedi/fediserv/packages/types/simples"
@@ -19,7 +22,8 @@ type Profile struct {
 	// DisplayName defines how the Actor is displayed
 	DisplayName string `json:"display_name" yaml:"displayName" xml:"DisplayName" bson:"display_name" db:"display_name"`
 	// UserName is the handle
-	UserName string `json:"user_name" yaml:"userName" xml:"UserName" bson:"user_name" db:"user_name" gorm:"uniqueIndex"`
+	UserName               string `json:"user_name" yaml:"userName" xml:"UserName" bson:"user_name" db:"user_name" gorm:"uniqueIndex"`
+	IdentityIntegrityCheck []byte
 	// Bio is a string that represents the user's bio. It may be empty if the user has not set a bio.
 	Bio Text `json:"bio" yaml:"bio" xml:"Bio" bson:"bio" gorm:"embedded;embeddedPrefix:bio_text_"`
 	// Avatar is a MediaFile that represents the user's profile picture.
@@ -37,8 +41,20 @@ type Profile struct {
 	KeyPairs     []KeyPair           `json:"-" yaml:"-" bson:"key_pairs" db:"key_pairs" gorm:"foreignKey:UserId"`
 	MainKeyPair  KeyPair             `json:"-" yaml:"-" bson:"main_key_pair" db:"main_key_pair" gorm:"foreignKey:UserId"`
 	// AdditionalRawJson custom per-post json (ONLY allow this for your TRUSTED accounts)
-	AdditionalRawJson datatypes.JSON `json:"additional_raw_json"`
+	AdditionalRawJson      datatypes.JSON     `json:"additional_raw_json"`
 	CollaborationAllowList []simplesTypes.IRI `json:"collab_allow_list" gorm:"serializer:json"`
+}
+
+func (p *Profile) CalculateProfileIdentityIntegrity(key []byte) ([]byte, error) {
+	pl := Profile{
+		ProfileId: p.ProfileId,
+		UserName:  p.UserName,
+	}
+	plJsonB, err := json.Marshal(pl)
+	if err != nil {
+		return nil, err
+	}
+	return apcrypto.SignHmacMsg(key, plJsonB), nil
 }
 
 // SimpleProfileDataStub is what the client gives us in order to create a profile/user
@@ -51,7 +67,7 @@ type SimpleProfileDataStub struct {
 	MetaLinks    []ExternalMetaLink `json:"meta_links"`
 }
 
-func NewProfileData(spds SimpleProfileDataStub, privateKey, publicKey, keyType string) Profile {
+func NewProfileData(spds SimpleProfileDataStub, privateKey, publicKey, keyType string, key string) Profile {
 	pId := ProfileId(simplesTypes.NewUUIDId())
 	kP := KeyPair{
 		Id:         simplesTypes.NewUUIDId(),
@@ -60,7 +76,20 @@ func NewProfileData(spds SimpleProfileDataStub, privateKey, publicKey, keyType s
 		PublicKey:  publicKey,
 		PrivateKey: privateKey,
 	}
-	return Profile{
+
+	var userIsIndexable bool
+	if spds.Indexable != nil {
+		userIsIndexable = *spds.Indexable
+	} else {
+		userIsIndexable = false
+	}
+	var userIsDiscoverable bool
+	if spds.Discoverable != nil {
+		userIsDiscoverable = *spds.Discoverable
+	} else {
+		userIsDiscoverable = false
+	}
+	p := Profile{
 		ProfileId:   pId,
 		DisplayName: helper.ConditionSelect(spds.DisplayName != nil, *spds.DisplayName, spds.UserName),
 		UserName:    spds.UserName,
@@ -74,8 +103,10 @@ func NewProfileData(spds SimpleProfileDataStub, privateKey, publicKey, keyType s
 		MainKeyPair: kP,
 		IsRemote:    false,
 		Metadata: ProfileMetadata{
-			Indexable:    helper.ConditionSelect(spds.Indexable != nil, *spds.Indexable, false),
-			Discoverable: helper.ConditionSelect(spds.Discoverable != nil, *spds.Discoverable, false),
+			Indexable:    userIsIndexable,
+			Discoverable: userIsDiscoverable,
 		},
 	}
+	p.IdentityIntegrityCheck, _ = p.CalculateProfileIdentityIntegrity([]byte(key))
+	return p
 }

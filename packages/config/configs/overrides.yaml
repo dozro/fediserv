@@ -30,7 +30,8 @@ server:
         port: 50095
         interface_address: 0.0.0.0
     security:
-      api_key: change_me_this_is_important_4a1dd3
+      api_key: change_me_this_is_important_4a1dx
+      hmac_key: change_me
     monitoring:
       enabled: true
       along: false

@@ -32,5 +32,5 @@ type FedActor struct {
 	Discoverable              bool         `jsonld:"discoverable"`
 	Url                       []jsonld.IRI `jsonld:"url"`
 	ns.RobotsPolicy           `jsonld:"robots"`
-	CollaborationAllowList []jsonld.IRI `jsonld:"colaborationAllowList"`
+	CollaborationAllowList    []jsonld.IRI `jsonld:"colaborationAllowList"`
 }
