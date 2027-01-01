@@ -13,7 +13,7 @@ import (
 )
 
 func CreateRemoteMedia(db *gorm.DB, mr *mediaTypes.MediaRecord) (*mediaTypes.MediaRecord, error) {
-	mr.MediaID = simplesTypes.NewUUIDId()
+	mr.MediaID = simplesTypes.NewFileId()
 	t := db.Create(&mr)
 	if t.Error != nil {
 		return nil, t.Error

@@ -6,4 +6,10 @@
 
 package simplesTypes
 
+import "fmt"
+
 type FileId Id
+
+func NewFileId() FileId {
+	return FileId(fmt.Sprintf("file_%s", NewUUIDId()))
+}

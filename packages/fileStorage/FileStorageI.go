@@ -12,6 +12,7 @@ type FileStorageI interface {
 	IsLocal() bool
 	GetStaticUrlFor(fileId simplesTypes.FileId, proxied bool) string
 	FileExists(fileId simplesTypes.FileId) (exists bool, checkErr error)
+	GetFile(fileId simplesTypes.FileId) (fileBytes []byte, err error)
 	DeleteFile(fileId simplesTypes.FileId) (delErr error)
 	UploadFile(fileId simplesTypes.FileId, fileBytes []byte) (upErr error)
 }

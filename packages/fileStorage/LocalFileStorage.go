@@ -61,6 +61,9 @@ func (lfs *LocalFileStorage) GetStaticUrlFor(fileId simplesTypes.FileId, proxied
 }
 
 func NewLocalFileStorage(bp string, proxyEndpointServerPrefix string) *LocalFileStorage {
+	if proxyEndpointServerPrefix == "" {
+		proxyEndpointServerPrefix = "api/v1/media/proxy"
+	}
 	return &LocalFileStorage{
 		BasePath: bp,
 	}

@@ -51,7 +51,10 @@ func CreateRemoteMedia(cnf *config.Configuration, scnf *config.ServerConfig, db 
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
 		}
-		_, err = MediaDb.CreateRemoteMedia(db, mr)
-
+		mrr, err := MediaDb.CreateRemoteMedia(db, mr)
+		if err != nil {
+			c.AbortWithError(http.StatusInternalServerError, err)
+		}
+		c.JSON(http.StatusCreated, mrr)
 	}
 }

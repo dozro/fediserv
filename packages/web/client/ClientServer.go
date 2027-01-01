@@ -34,6 +34,7 @@ func StartClientServer(scnf *config.ServerConfig, cnf *config.Configuration, db 
 	ae.GET("/profile/@:username", ClientProfileEndpoints.GetProfileByUserName(scnf.ServerName, db))
 	mee := ae.Group("media")
 	mee.POST("addRemote", ClientMediaEndpoints.CreateRemoteMedia(cnf, scnf, db))
+	mee.GET("proxy", ClientMediaEndpoints.MediaProxyGET(cnf, scnf, db, fs))
 	err := router.Run(fmt.Sprintf("%s:%d", scnf.ClientConfig.Listening.InterfaceAddress, scnf.ClientConfig.Listening.Port))
 	if err != nil {
 		logrus.Fatal(err)

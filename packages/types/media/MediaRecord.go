@@ -15,9 +15,9 @@ import (
 )
 
 type MediaRecord struct {
-	MediaID        simplesTypes.Id `gorm:"primaryKey" db:"media_id"`
-	Kind           FileKind        `gorm:"index;not null"`
-	Name           string          `gorm:"not null"`
+	MediaID        simplesTypes.FileId `gorm:"primaryKey" db:"media_id"`
+	Kind           FileKind            `gorm:"index;not null"`
+	Name           string              `gorm:"not null"`
 	AltText        string
 	Attribution    metaTypes.Attribution    `gorm:"embedded;embeddedPrefix:attribution_"`
 	ContentLicense metaTypes.ContentLicense `gorm:"embedded;embeddedPrefix:content_license_"`
