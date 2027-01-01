@@ -12,7 +12,7 @@ import (
 
 	"git.gay/gofedi/fediserv/packages/config"
 	MediaDb "git.gay/gofedi/fediserv/packages/db/media"
-	"git.gay/gofedi/fediserv/packages/helper"
+	"git.gay/gofedi/fediserv/packages/fileStorage"
 	"git.gay/gofedi/fediserv/packages/logger"
 	mediaTypes "git.gay/gofedi/fediserv/packages/types/media"
 	"github.com/gin-gonic/gin"
@@ -34,7 +34,7 @@ func CreateRemoteMedia(cnf *config.Configuration, scnf *config.ServerConfig, db 
 			return
 		}
 		ctx := context.TODO()
-		size, sha3sum, _, err := helper.DownloadBounded(ctx, http.DefaultClient, req.RemoteUrl, "", int64(maxMediaSize), false)
+		size, sha3sum, _, err := fileStorage.DownloadBounded(ctx, http.DefaultClient, req.RemoteUrl, "", int64(maxMediaSize), false)
 		if err != nil {
 			logger.ErrorLog(logger.ClientLog{Servername: sn, CurrentOp: currentOp, ClientIP: c.ClientIP()}, "Size check of %s failed with error: %v", req.RemoteUrl, err)
 			c.JSON(http.StatusForbidden, gin.H{"error": "Size check failed with error"})

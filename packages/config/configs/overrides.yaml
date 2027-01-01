@@ -29,6 +29,12 @@ server:
       listen:
         port: 50095
         interface_address: 0.0.0.0
+    media:
+      # supported types: "local", "s3", "tmp"
+      type: local
+      local:
+        base_path: /opt/fediserv/media
+      dev_override: true
     security:
       api_key: change_me_this_is_important_4a1dx
       hmac_key: change_me

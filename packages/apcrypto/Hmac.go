@@ -4,10 +4,16 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at http://mozilla.org/MPL/2.0/.
 
-package config
+package apcrypto
 
-type MediaRepoConfig struct {
-	// Type of media repository (e.g., "local", "s3", "gcs")
-	Type                  string `mapstructure:"type"`
-	MediaRepoConfigAccess `mapstructure:"access"`
+import (
+	"crypto/hmac"
+	"crypto/sha512"
+)
+
+func SignHmacMsg(key []byte, message []byte) (sign []byte) {
+	mac := hmac.New(sha512.New, key)
+	mac.Write(message)
+	sign = mac.Sum(nil)
+	return sign
 }

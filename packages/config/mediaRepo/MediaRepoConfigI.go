@@ -4,13 +4,8 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at http://mozilla.org/MPL/2.0/.
 
-package config
+package mediaRepoConfig
 
-import "io"
-
-type MediaRepoConfigAccess interface {
-	IsLocal() bool
-	NeedsNetworkAccess() bool
-	GetType() string
-	GetFile(fileId string) (io.ReadCloser, error)
+type MediaRepoConfigI interface {
+	GetType() MediaRepoType
 }
