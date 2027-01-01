@@ -14,19 +14,16 @@ import (
 	ProfilesDb "git.gay/gofedi/fediserv/packages/db/profiles"
 	"git.gay/gofedi/fediserv/packages/logger"
 	"git.gay/gofedi/fediserv/packages/types"
+	clientTypes "git.gay/gofedi/fediserv/packages/web/client/types"
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 )
-
-type CreateProfileRequest struct {
-	ProfileData types.SimpleProfileDataStub `json:"profile_data" yaml:"profile_data" xml:"ProfileData"`
-}
 
 func CreateProfile(sn string, db *gorm.DB, scnf *config.ServerConfig) func(c *gin.Context) {
 	currentOp := "CreateProfile"
 	key := scnf.SecurityConfig.HmacKey
 	return func(c *gin.Context) {
-		var req CreateProfileRequest
+		var req clientTypes.CreateProfileRequest
 		if err := c.ShouldBindJSON(&req); err != nil {
 			logger.ErrorLog(logger.ClientLog{Servername: sn, CurrentOp: currentOp, ClientIP: c.ClientIP()}, "Error binding JSON: %v", err)
 			c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid request body"})
@@ -45,7 +42,11 @@ func CreateProfile(sn string, db *gorm.DB, scnf *config.ServerConfig) func(c *gi
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Error creating profile"})
 			return
 		}
-		c.JSON(http.StatusCreated, gin.H{"message": "Profile created successfully"})
+		resp := clientTypes.CreateProfileResponse{
+			Message:   "Profile created successfully",
+			ProfileId: cpd.ProfileId,
+		}
+		c.JSON(http.StatusCreated, resp)
 		logger.InfoLog(logger.ClientLog{Servername: sn, CurrentOp: currentOp, ClientIP: c.ClientIP()}, "Profile created successfully with ID %s and username %s", cpd.ProfileId, cpd.UserName)
 	}
 }

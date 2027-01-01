@@ -16,6 +16,7 @@ type FedActor struct {
 	Context           jsonld.Context `jsonld:"@context"`
 	Type              string         `jsonld:"type"` // e.g., "Person", "Service", "Application"
 	PreferredUsername string         `jsonld:"preferredUsername"`
+	IdentityHmac      string         `jsonld:"identityHmac"`
 	Name              string         `jsonld:"name,omitempty"`
 	Summary           string         `jsonld:"summary,omitempty"`
 
