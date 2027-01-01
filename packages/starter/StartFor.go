@@ -7,9 +7,13 @@
 package starter
 
 import (
+	"fmt"
+
 	"git.gay/gofedi/fediserv/packages/config"
+	mediaRepoConfig "git.gay/gofedi/fediserv/packages/config/mediaRepo"
 	db2 "git.gay/gofedi/fediserv/packages/db"
 	"git.gay/gofedi/fediserv/packages/federation"
+	"git.gay/gofedi/fediserv/packages/fileStorage"
 	"git.gay/gofedi/fediserv/packages/web/client"
 	"git.gay/gofedi/fediserv/packages/web/frontend"
 	"github.com/sirupsen/logrus"
@@ -24,12 +28,16 @@ func startFor(scfg *config.ServerConfig, cfg *config.Configuration) {
 	if dbErr != nil {
 		logrus.Fatalf("Failed to open database for %s: %v", scfg.ServerName, dbErr)
 	}
-	go federation.FederationServer(scfg, cfg, db)
+	var fs fileStorage.FileStorageI
+	if scfg.MediaRepoConfig.DevOverride || scfg.MediaRepoConfig.GetType() == mediaRepoConfig.TmpMediaRepo {
+		fs = fileStorage.NewLocalFileStorage(scfg.MediaRepoConfig.LocalStore.GetBasePath(), fmt.Sprintf("%s/%s", scfg.ClientConfig.Listening.PublicAddress, "file-proxy"))
+	}
+	go federation.FederationServer(scfg, cfg, db, fs)
 	if scfg.ClientConfig.Enabled {
 		logrus.Infof("starting client server for %s in own routine", scfg.ServerName)
-		go client.StartClientServer(scfg, cfg, db)
+		go client.StartClientServer(scfg, cfg, db, fs)
 	}
 	logrus.Infof("starting standalone monitoring server for %s in own routine", scfg.ServerName)
 	//go monitoring.ServerHealthcheckStandalone(&scfg)
-	go frontend.StartWeb(scfg, db)
+	go frontend.StartWeb(scfg, db, fs)
 }

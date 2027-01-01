@@ -9,7 +9,7 @@ package mediaRepoConfig
 type RemoteMediaRepoVendor string
 
 const (
-	S3LikeRemoteMediaVendor RemoteMediaRepoVendor = "s3like"
+	S3LikeRemoteMediaVendor   RemoteMediaRepoVendor = "s3like"
 	AmazonS3RemoteMediaVendor RemoteMediaRepoVendor = "s3aws"
 )
 

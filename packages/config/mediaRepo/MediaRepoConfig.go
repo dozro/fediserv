@@ -21,11 +21,12 @@ type MediaRepoConfig struct {
 	// DevOverride will set it to "tmp" when in a dev build even when Type says something else
 	DevOverride                    bool                 `mapstructure:"dev_override"`
 	LocalStore                     LocalMediaRepoConfig `mapstructure:"local,omitempty"`
-	S3Config S3MediaRepoConfig `mapstructure:"s3,omitempty"`
+	S3Config                       S3MediaRepoConfig    `mapstructure:"s3,omitempty"`
 	CacheRemoteFilesInOwnMediaRepo bool                 `mapstructure:"cache_remote"`
+	ProxyFileAccess                bool                 `mapstructure:"proxy"`
 }
 
-func (mrc *MediaRepoConfig) GetType() MediaRepoType{
+func (mrc *MediaRepoConfig) GetType() MediaRepoType {
 	if mrc.DevOverride && helper.IsDevBuild {
 		return TmpMediaRepo
 	}

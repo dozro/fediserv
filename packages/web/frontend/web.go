@@ -19,6 +19,7 @@ import (
 	"fmt"
 
 	"git.gay/gofedi/fediserv/packages/config"
+	"git.gay/gofedi/fediserv/packages/fileStorage"
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 	"gorm.io/gorm"
@@ -33,7 +34,7 @@ var stylingFS embed.FS
 //go:embed static-assets/*
 var assetFS embed.FS
 
-func StartWeb(scfg *config.ServerConfig, db *gorm.DB) {
+func StartWeb(scfg *config.ServerConfig, db *gorm.DB, fs fileStorage.FileStorageI) {
 	router := gin.Default()
 	router.Use(gin.Recovery())
 

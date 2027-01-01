@@ -1,4 +1,4 @@
-package fileStorage
+package fileStorageTools
 
 import (
 	"context"

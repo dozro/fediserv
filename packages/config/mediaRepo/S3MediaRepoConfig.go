@@ -10,7 +10,7 @@ type S3MediaRepoVendor string
 
 const (
 	S3MediaRepoVendorGeneric S3MediaRepoVendor = "generic"
-	S3MediaRepoVendorAmazon S3MediaRepoVendor = "amazon"
+	S3MediaRepoVendorAmazon  S3MediaRepoVendor = "amazon"
 )
 
 type S3MediaRepoConfig struct {
@@ -20,7 +20,7 @@ type S3MediaRepoConfig struct {
 func (mrc *S3MediaRepoConfig) GetType() MediaRepoType {
 	return S3MediaRepo
 }
-func (mrc *S3MediaRepoConfig) GetVendor() RemoteMediaRepoVendor{
+func (mrc *S3MediaRepoConfig) GetVendor() RemoteMediaRepoVendor {
 	if mrc.Vendor == S3MediaRepoVendorAmazon {
 		return AmazonS3RemoteMediaVendor
 	} else {

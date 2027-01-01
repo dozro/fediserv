@@ -6,9 +6,12 @@
 
 package mediaTypes
 
+import mediaRepoConfig "git.gay/gofedi/fediserv/packages/config/mediaRepo"
+
 type S3File struct {
-	Bucket    string  `json:"bucket"`
-	Key       string  `json:"key"`
-	Region    string  `json:"region"`
-	VersionID *string `json:"version_id,omitempty"`
+	Vendor    mediaRepoConfig.S3MediaRepoVendor `json:"vendor"`
+	Bucket    string                            `json:"bucket"`
+	Key       string                            `json:"key"`
+	Region    string                            `json:"region"`
+	VersionID *string                           `json:"version_id,omitempty"`
 }

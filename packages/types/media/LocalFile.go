@@ -7,5 +7,4 @@
 package mediaTypes
 
 type LocalFile struct {
-	Path string `json:"path"`
 }

@@ -13,13 +13,14 @@ import (
 	"git.gay/gofedi/fediserv/packages/config"
 	"git.gay/gofedi/fediserv/packages/constants"
 	fedHttpEndpoints "git.gay/gofedi/fediserv/packages/federation/http"
+	"git.gay/gofedi/fediserv/packages/fileStorage"
 	"git.gay/gofedi/fediserv/packages/logger"
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 	"gorm.io/gorm"
 )
 
-func FederationServer(cnf *config.ServerConfig, gcnf *config.Configuration, db *gorm.DB) {
+func FederationServer(cnf *config.ServerConfig, gcnf *config.Configuration, db *gorm.DB, fs fileStorage.FileStorageI) {
 	if len(cnf.Listening) < 1 {
 		logrus.Fatalf("Missing listening config for %s", cnf.ServerName)
 	}

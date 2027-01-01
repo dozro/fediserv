@@ -11,6 +11,7 @@ import (
 	"net/http"
 
 	"git.gay/gofedi/fediserv/packages/config"
+	"git.gay/gofedi/fediserv/packages/fileStorage"
 	"git.gay/gofedi/fediserv/packages/logger"
 	ClientMediaEndpoints "git.gay/gofedi/fediserv/packages/web/client/MediaEndpoints"
 	ClientProfileEndpoints "git.gay/gofedi/fediserv/packages/web/client/ProfileEndpoints"
@@ -19,7 +20,7 @@ import (
 	"gorm.io/gorm"
 )
 
-func StartClientServer(scnf *config.ServerConfig, cnf *config.Configuration, db *gorm.DB) {
+func StartClientServer(scnf *config.ServerConfig, cnf *config.Configuration, db *gorm.DB, fs fileStorage.FileStorageI) {
 	if len(scnf.Listening) < 1 {
 		logrus.Fatalf("Missing listening config for %s", scnf.ServerName)
 	}
