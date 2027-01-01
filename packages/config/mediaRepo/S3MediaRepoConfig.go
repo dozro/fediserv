@@ -14,11 +14,11 @@ const (
 )
 
 type S3MediaRepoConfig struct {
-	Vendor S3MediaRepoVendor `mapstructure:"vendor"`
-	AccessKeyId string `mapstructure:"access_key_id"`
-	SecretAccessKey string `mapstructure:"secret_access_key"`
-	Region string `mapstructure:"region"`
-	Endpoint string `mapstructure:"endpoint"`
+	Vendor          S3MediaRepoVendor `mapstructure:"vendor"`
+	AccessKeyId     string            `mapstructure:"access_key_id"`
+	SecretAccessKey string            `mapstructure:"secret_access_key"`
+	Region          string            `mapstructure:"region"`
+	Endpoint        string            `mapstructure:"endpoint"`
 }
 
 func (mrc *S3MediaRepoConfig) GetType() MediaRepoType {
