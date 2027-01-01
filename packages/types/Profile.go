@@ -23,7 +23,7 @@ type Profile struct {
 	DisplayName string `json:"display_name" yaml:"displayName" xml:"DisplayName" bson:"display_name" db:"display_name"`
 	// UserName is the handle
 	UserName               string `json:"user_name" yaml:"userName" xml:"UserName" bson:"user_name" db:"user_name" gorm:"uniqueIndex;<-:create"`
-	IdentityIntegrityCheck []byte `gorm:"<-:create"`
+	IdentityIntegrityCheck []byte `gorm:"<-:create;type:bytes;serializer:gob"`
 	// Bio is a string that represents the user's bio. It may be empty if the user has not set a bio.
 	Bio Text `json:"bio" yaml:"bio" xml:"Bio" bson:"bio" gorm:"embedded;embeddedPrefix:bio_text_"`
 	// Avatar is a MediaFile that represents the user's profile picture.

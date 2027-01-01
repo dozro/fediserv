@@ -26,8 +26,8 @@ type PostMetadata struct {
 	//Hashtags       []simplesTypes.Hashtag `json:"hash_tags"`
 	ns.RobotsPolicy
 	Colaborators         []simplesTypes.IRI `gorm:"serializer:json"`
-	ContentIntegrityHmac []byte
-	IntegrityHmac        []byte
+	ContentIntegrityHmac []byte             `gorm:"type:bytes;serializer:gob"`
+	IntegrityHmac        []byte             `gorm:"type:bytes;serializer:gob"`
 }
 
 func (pm *PostMetadata) CalculatePostMetadataIntegrityHmac(key []byte) ([]byte, error) {
